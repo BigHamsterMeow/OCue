@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1037",t:"2026/12/23 21:07"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
+<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1038",t:"2026/12/23 21:24"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>document.documentElement.style.background='#050c22';/* 目前是哪一位示範學生（登入頁用學號切換，見 new/39-two.js） */window.STUS={s01:{id:'s01',nm:'大倉咪',mk:'大○咪',no:'11200000',nos:'1120 0000',cls:'應外四忠',mail:'student@ocu.edu.tw',tel:'0912 345 678',car:'KLM-5821'},s42:{id:'s42',nm:'小倉咪',mk:'小○咪',no:'11200001',nos:'1120 0001',cls:'應外四孝',mail:'student2@ocu.edu.tw',tel:'0912 345 679',car:'ABC-5678'}};window.STU=Object.assign({},STUS[(function(){try{return localStorage.getItem('ocue_stu')=='s42'?'s42':'s01'}catch(e){return 's01'}})()])</script><script>(function(){try{var sa=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode:standalone)').matches);if(!sa)return;var h=document.documentElement,w=Math.min(screen.width,screen.height),t=Math.max(screen.width,screen.height);if(w<500){h.classList.add('sagap');h.style.setProperty('--SH',t+'px');h.style.background='#050b20'}}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OCue"><meta name="theme-color" content="#a9cdf3">
@@ -10572,31 +10572,38 @@ document.addEventListener('change',e=>{const t=e.target;if(!t)return;if(t.id=='o
    iOS 沒有 navigator.vibrate；26.5 起也不能用程式觸發，只有「手指真的撥過系統開關」才會震（WebKit CheckboxInputType）。
    所以在子頁面最左邊 24px 疊一排透明的真開關，從這裡起手右滑，手指拖過去時系統就會震一下。照 WebKit 的規則：
    1. 開關要固定在螢幕上（放在 .phone，不放在會跟著手指移動的 #scr），不然手指跟它的相對位置不變，永遠撥不過去
-   2. 手指落在旋鈕上時，要再往右拖「寬度的 40%」才會翻：寬 200 → 約 80px
-   3. 手指放下 0.2 秒後才開始追蹤；每顆開關只記得第一次碰到的位置，所以每次用完就換新的
+   2. 手指落在旋鈕上時，要再往右拖「寬度的 40%」才會翻：寬 160 → 約 64px
+   3. 手指放下 0.2 秒後才開始追蹤；每顆開關只記得第一次碰到的位置，所以每次用完就換一顆。
+      V1038 每一列先疊好 6 顆備用，用過的拿掉、露出底下早就準備好的那顆，不臨時新增
+   5. 手指碰著的時候絕對不能動到開關的顯示（display、移除），不然 Safari 會丟掉追蹤（V1037 第二次就不震的原因）
    4. 開關會吃掉那根手指的觸控，瀏覽器不會幫忙捲動、也不會點到底下 → 上下捲動和點按由這裡代勞
    Android 直接用 navigator.vibrate，不需要這個。 */
 (function(){
  const force=/[?&]hap=sw/.test(location.search);if('vibrate' in navigator&&!force)return;
- const H=44,W=200,HIT=24,TOP=100,st=document.createElement('style');
- st.textContent='.edgs{position:absolute;left:0;top:0;width:0;height:0;z-index:5}.edgs>input.edg{position:absolute!important;left:0;width:'+W+'px;height:'+H+'px;min-width:0;margin:0;padding:0;border:0;background:none;opacity:.011;clip-path:inset(0 '+(W-HIT)+'px 0 0);touch-action:none;-webkit-tap-highlight-color:transparent}';
+ const H=44,W=160,N=6,HIT=24,TOP=100,st=document.createElement('style');
+ st.textContent='.edgs{position:absolute;left:0;top:0;width:0;height:0;z-index:5;opacity:.011}.edgs.off{left:-400px}.edgs.thru,.edgs.thru *{pointer-events:none}.edgs input.edg{position:absolute!important;left:0;width:'+W+'px;height:'+H+'px;min-width:0;margin:0;padding:0;border:0;background:none;clip-path:inset(0 '+(W-HIT)+'px 0 0);touch-action:none;-webkit-tap-highlight-color:transparent}';
  document.head.appendChild(st);
- const ph=document.querySelector('.phone');let tm=0,box=null,d=null,fl=0;
+ const ph=document.querySelector('.phone');let tm=0,box=null,d=null,fl=0,used=null;
  const want=()=>S.stack.length>1&&!document.querySelector('#onb');
- const sync=fresh=>{tm=0;if(d)return later();if(box&&(fresh||!want())){box.remove();box=null}if(!want()||box)return;
-  box=document.createElement('div');box.className='edgs';box.setAttribute('aria-hidden','true');
-  for(let y=TOP;y+H<=ph.clientHeight;y+=H){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.className='edg';i.tabIndex=-1;i.style.top=y+'px';box.appendChild(i)}ph.appendChild(box)};
- const later=f=>{clearTimeout(tm);tm=setTimeout(()=>sync(f),f?320:140)};
- const _r=render;render=function(){const r=_r.apply(this,arguments);if((S.stack.length>1)!==!!box)later();return r};
- const under=(x,y)=>{if(box)box.style.display='none';const u=document.elementFromPoint(x,y);if(box)box.style.display='';return u};
+ const one=y=>{const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.className='edg';i.tabIndex=-1;i.style.top=y+'px';return i};
+ const make=()=>{box=document.createElement('div');box.className='edgs off';box.setAttribute('aria-hidden','true');for(let y=TOP;y+H<=ph.clientHeight;y+=H){const r=document.createElement('div');r.dataset.y=y;for(let k=0;k<N;k++)r.appendChild(one(y));box.appendChild(r)}ph.appendChild(box)};
+ /* 換掉用過的那一顆：拿掉最上面的，新的墊到最底下 */
+ const swap=()=>{if(!used)return;const r=used.parentNode;used.remove();if(r)r.prepend(one(+r.dataset.y));used=null};
+ const sync=()=>{tm=0;if(d)return later();if(box&&(!box.isConnected||box._h!==ph.clientHeight)){box.remove();box=null;used=null}if(!box){make();box._h=ph.clientHeight}swap();box.classList.toggle('off',!want())};
+ const later=ms=>{clearTimeout(tm);tm=setTimeout(sync,ms||140)};
+ const _r=render;render=function(){const r=_r.apply(this,arguments);later();show();return r};
+ const under=(x,y)=>{if(box)box.classList.add('thru');const u=document.elementFromPoint(x,y);if(box)box.classList.remove('thru');return u};
  const scroller=u=>{for(;u&&u!==ph;u=u.parentElement){const o=getComputedStyle(u).overflowY;if((o=='auto'||o=='scroll')&&u.scrollHeight>u.clientHeight+1)return u}return null};
+ /*【DEVONLY 測試用・正式版刪除】最近幾次從左邊緣右滑的紀錄，顯示在「關於 OCue」最下面，用來判斷 iPhone 為什麼沒震 */
+ const LG=[];const log=(e,g)=>{if(!g.m||g.s!=null)return;const ms=Math.round(e.timeStamp-g.t),dx=Math.round(e.clientX-g.x),x2=g.x2==null?'－':Math.round(g.x2-g.x),el=g.el,ty=e.type=='pointerup'?'':'・被系統中斷';setTimeout(()=>{LG.unshift(`${(ms/1000).toFixed(2)} 秒・拉 ${dx}px・0.2 秒時 ${x2}px・${el.checked?'開關有撥過去':'開關沒撥過去'}${ty}`);LG.length=Math.min(8,LG.length)},130)};
+ const show=()=>{if(cur()!='about'||!LG.length)return;const sc=document.getElementById('scr');if(!sc||sc.querySelector('.edlog'))return;const b=document.createElement('div');b.className='edlog';b.style.cssText='margin:14px 18px;font-size:12px;line-height:1.8;color:var(--mut)';b.innerHTML='<b>右滑震動測試紀錄（新的在上面）</b><br>'+LG.join('<br>');sc.appendChild(b)};
  const isE=e=>e.target.classList&&e.target.classList.contains('edg');
- document.addEventListener('pointerdown',e=>{cancelAnimationFrame(fl);if(!isE(e))return;d={x:e.clientX,y:e.clientY,t:e.timeStamp,m:0,s:null,v:0,ly:e.clientY,lt:e.timeStamp,hold:0};const u=under(e.clientX,e.clientY);d.u=u;d.sc=scroller(u)},true);
- document.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.m&&Math.hypot(dx,dy)>8){d.m=1;if(Math.abs(dy)>Math.abs(dx)&&d.sc){d.s=d.sc.scrollTop+dy;}}
+ document.addEventListener('pointerdown',e=>{cancelAnimationFrame(fl);if(!isE(e))return;d={x:e.clientX,y:e.clientY,t:e.timeStamp,m:0,s:null,v:0,ly:e.clientY,lt:e.timeStamp,el:e.target};if(used&&used!==e.target)swap()},true);
+ document.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(d.x2==null&&e.timeStamp-d.t>=200)d.x2=e.clientX;if(!d.m&&Math.hypot(dx,dy)>8){d.m=1;if(Math.abs(dy)>Math.abs(dx)){d.sc=scroller(under(d.x,d.y));if(d.sc)d.s=d.sc.scrollTop+dy}}
   if(d.s!=null){d.sc.scrollTop=d.s-dy;const k=e.timeStamp-d.lt;if(k>0)d.v=.6*d.v+.4*(d.ly-e.clientY)/k;d.ly=e.clientY;d.lt=e.timeStamp}},true);
- const up=e=>{const g=d;if(!g)return;d=null;later(1);
+ const up=e=>{const g=d;if(!g)return;d=null;used=g.el;later(160);log(e,g);/* 等 Safari 自己收完這次觸控再換 */
   if(g.s!=null){if(e.type=='pointerup'&&e.timeStamp-g.lt<60){let v=g.v*16,sc=g.sc;const f=()=>{sc.scrollTop+=v;v*=.955;if(Math.abs(v)>.3)fl=requestAnimationFrame(f)};fl=requestAnimationFrame(f)}return}
-  if(e.type=='pointerup'&&!g.m&&e.timeStamp-g.t<600&&g.u&&g.u.isConnected&&g.u.closest('#scr')){const f=g.u.closest('input,textarea');if(f)f.focus();g.u.click()}};
+  if(e.type=='pointerup'&&!g.m&&e.timeStamp-g.t<600){const u=under(g.x,g.y);if(u&&u.closest('#scr')){const f=u.closest('input,textarea');if(f)f.focus();u.click()}}};
  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
  document.addEventListener('click',e=>{if(isE(e)){e.stopImmediatePropagation()}},true);
  later();
