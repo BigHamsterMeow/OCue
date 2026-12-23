@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1036",t:"2026/12/23 20:29"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
+<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1037",t:"2026/12/23 21:07"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>document.documentElement.style.background='#050c22';/* 目前是哪一位示範學生（登入頁用學號切換，見 new/39-two.js） */window.STUS={s01:{id:'s01',nm:'大倉咪',mk:'大○咪',no:'11200000',nos:'1120 0000',cls:'應外四忠',mail:'student@ocu.edu.tw',tel:'0912 345 678',car:'KLM-5821'},s42:{id:'s42',nm:'小倉咪',mk:'小○咪',no:'11200001',nos:'1120 0001',cls:'應外四孝',mail:'student2@ocu.edu.tw',tel:'0912 345 679',car:'ABC-5678'}};window.STU=Object.assign({},STUS[(function(){try{return localStorage.getItem('ocue_stu')=='s42'?'s42':'s01'}catch(e){return 's01'}})()])</script><script>(function(){try{var sa=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode:standalone)').matches);if(!sa)return;var h=document.documentElement,w=Math.min(screen.width,screen.height),t=Math.max(screen.width,screen.height);if(w<500){h.classList.add('sagap');h.style.setProperty('--SH',t+'px');h.style.background='#050b20'}}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OCue"><meta name="theme-color" content="#a9cdf3">
@@ -3925,7 +3925,7 @@ document.addEventListener('input',e=>{{const m={eb:'bio',ei:'ig',ef:'fb',et:'th'
    an[0].onfinish=()=>fin(an);an[0].oncancel=()=>fin(an);
    /* V1031 動畫途中可以再抓住：停在目前位置，交還給手指 */
    AN={b,at:()=>new DOMMatrixReadOnly(getComputedStyle(sc).transform).m41/w,end:()=>fin(an),grab(){if(done)return null;const m=new DOMMatrixReadOnly(getComputedStyle(sc).transform),x=Math.max(0,m.m41);done=1;AN=null;if(sc)sc.style.transition='none';setP(x);(b?an.concat(low):an).forEach(z=>{z.onfinish=z.oncancel=null;try{z.cancel()}catch(_){}});return x}};setTimeout(()=>fin(an),T+180)}catch(_){fin(an)}};
- const commit=(from,v,q)=>{run=1;if(!q)try{window.hap&&window.hap('l')}catch(_){}const w=W();anim(from,w,v==null?w*OM*.92:Math.max(0,v),hand)};
+ const commit=(from,v,q,sw)=>{run=1;if(!q)try{window.hap&&window.hap(sw?'':'bk')}catch(_){}const w=W();anim(from,w,v==null?w*OM*.92:Math.max(0,v),hand)};
  /* V1035 交棒：上面那頁一離開畫面就把真正的頁面畫在底下，這時看到的還是正在滑行、已經醒著的那一頁，
     所以重畫那一下看不到；等它停穩再淡掉。真正的頁面不重播進場動畫，循環動畫接在同一格 */
  const ky=a=>{const e=a.effect&&a.effect.target;return e?(a.animationName||'')+'|'+(a.effect.pseudoElement||'')+'|'+(e.getAttribute('class')||e.tagName):''};
@@ -3950,24 +3950,24 @@ document.addEventListener('input',e=>{{const m={eb:'bio',ei:'ig',ef:'fb',et:'th'
  const R0=render;render=function(){if(!run&&!g){clearTimeout(pt);if(PB){PB.U.remove();PB=null}}const r=R0.apply(this,arguments);{const z=$('#scr');if(z)z.classList.toggle('nbl',!z.querySelector('.home,.gcst,.gxglass'))}if(!run&&!g){if(O&&O._k!==KY())dropO();inval()}return r};
  const T0=e=>e.timeStamp>0?e.timeStamp:performance.now();
  /* 自己會左右捲動或要點選文字的地方：只從最左邊 24px 起手才算返回 */
- const own=(e,x)=>{const t=e.target;if(t.closest('nav,.idcard,#push,input[type=range]')||(t.closest('input:not(.hpt),textarea')&&t.closest('input,textarea')===document.activeElement))return true;
+ const own=(e,x)=>{const t=e.target;if(t.closest('nav,.idcard,#push,input[type=range]')||(t.closest('input:not(.hpt,.edg),textarea')&&t.closest('input,textarea')===document.activeElement))return true;
   if(t.closest('.vc,.chips,.hch,.thr,.dps,.rtabs,.zv,.mapw,.mvt')&&x>=24)return true;return !!t.closest('#grnpg,.clsc,.clz,.rvbar')&&x>=30};
  ph.addEventListener('pointerdown',e=>{if(g||e.isPrimary===false)return;
   if(run){const a=AN;if(!a||e.target.closest('nav'))return;const b=a.b;if(b&&a.at()>.66)a.end();/* 快滑完了：直接收尾，讓這一下算下一次返回 */else{const x=a.grab();if(x==null)return;run=0;g={x:e.clientX-x,y:e.clientY,on:1,dx:x,sm:[[T0(e),e.clientX]],hold:b?1:-1};try{ph.setPointerCapture(e.pointerId)}catch(_){}return}}
   if(S.stack.length<2||zvBusy()||(window._cro&&window._cro.isConnected&&e.target.closest('.crow'))||(S.m3&&document.getElementById('m3'))||own(e,e.clientX-ph.getBoundingClientRect().left))return;
-  g={x:e.clientX,y:e.clientY,on:0,dx:0};
+  g={x:e.clientX,y:e.clientY,on:0,dx:0,sw:!!e.target.closest('.edg')};
   /* 剛進頁面、上一頁還沒預先畫好就開始滑：手指一碰就先畫，不等滑動開始 */
   if(!PB&&!RM())requestAnimationFrame(()=>{if(g&&!g.on&&!PB&&!U&&!run){clearTimeout(pt);dropO();try{PB=mk()}catch(_){PB=null}}})});
  ph.addEventListener('pointermove',e=>{if(!g||e.isPrimary===false)return;if(!g.on&&zvBusy()){g=null;return}const dx=e.clientX-g.x,dy=e.clientY-g.y;
   if(!g.on){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)||dx<-8){g=null;return}if(dx>6&&dx>Math.abs(dy)*1.2){const x0=e.clientX;if(!build()){clean();g=null;return}g.on=1;g.x=x0-Math.min(3,dx-6);g.sm=[];try{ph.setPointerCapture(e.pointerId)}catch(_){}}else return}
   const nw=T0(e);g.dx=Math.max(0,e.clientX-g.x);if(g.hold&&Math.abs(e.clientX-g.sm[0][1])>4)g.hold=0;g.sm.push([nw,e.clientX]);while(g.sm.length>2&&nw-g.sm[0][0]>80)g.sm.shift();if(!g.raf){const gg=g;gg.raf=requestAnimationFrame(()=>{gg.raf=0;if(g===gg)setP(gg.dx)})}});
  /* 已經開始往右滑後，不讓瀏覽器再把它當成上下捲動（iPhone 斜著滑時會中途被搶走，頁面就自己彈開） */
- ph.addEventListener('touchmove',e=>{if(g&&g.on&&e.cancelable)e.preventDefault()},{passive:false});
+ ph.addEventListener('touchmove',e=>{if(g&&g.on&&!g.sw&&e.cancelable)e.preventDefault()/* 從左邊緣的觸感開關起手時不能擋，擋了 iPhone 就不會震 */},{passive:false});
  const end=e=>{if(!g||(e&&e.isPrimary===false))return;const x=g;g=null;if(x.raf)cancelAnimationFrame(x.raf);if(!x.on)return;setP(x.dx);supp=1;setTimeout(()=>supp=0,120);const w=W(),m=x.sm||[],nw=e?T0(e):performance.now();
   if(x.hold)return x.hold>0?commit(x.dx,.6,1):cancel(x.dx,0);
   let v=0;if(m.length>1&&nw-m[m.length-1][0]<70){const f=m[0],l=m[m.length-1];v=(l[1]-f[1])/Math.max(8,l[0]-f[0])}v=Math.max(-3,Math.min(3,v));
   /* 以「放手後會滑到哪」判斷：位置＋速度×慣性時間；往回甩就取消 */
-  const go=v<-.2?false:(x.dx+v*220>w*.5||(v>.35&&x.dx>18));if(go)commit(x.dx,v);else cancel(x.dx,v)};
+  const go=v<-.2?false:(x.dx+v*220>w*.5||(v>.35&&x.dx>18));if(go)commit(x.dx,v,0,x.sw);else cancel(x.dx,v)};
  ph.addEventListener('pointerup',end);ph.addEventListener('pointercancel',end);
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hcb[data-a=back]');if(!b||run||RM()||S.stack.length<2)return;e.stopPropagation();e.preventDefault();window.backAnim()},true);
  ph.addEventListener('click',e=>{if(supp){e.stopPropagation();e.preventDefault()}},true);inval()})();
@@ -4718,9 +4718,12 @@ function lgMap(W,H){W=Math.round(W);H=Math.round(H);if(!(W>10&&H>10)||lgMap.k==W
  
  var last=0,ok=('vibrate' in navigator);
  window.hap=function(t){
+  if(!t)return;
   var n=Date.now();if(n-last<40)return;last=n;
   try{
-   if(ok){navigator.vibrate(t=='heavy'?[45]:t=='ok'?[10,30,10]:t=='warn'?[30,40,30]:8);return}
+   if(ok){navigator.vibrate(t=='heavy'?[45]:t=='ok'?[10,30,10]:t=='warn'?[30,40,30]:t=='bk'?16:8);return}
+   /* V1037 返回：iOS 17.4–26.4 還能用程式點開關來震；26.5 起系統只認手指，改靠左邊緣的觸感開關（63-edge.js） */
+   if(t=='bk'){document.head.appendChild(L);L.click();document.head.removeChild(L)}
   }catch(_){}
  };
  document.addEventListener('click',function(e){
@@ -10562,6 +10565,41 @@ document.addEventListener('change',e=>{const t=e.target;if(!t)return;if(t.id=='o
   const o=over();if(o)o[1]();else if(S.stack.length>1)window.backAnim?backAnim():act('back');later(700)});
  const _r=render;render=function(){const r=_r.apply(this,arguments);later(60);return r};
  document.addEventListener('click',()=>later(360));later(0);
+})();
+
+</script><script>/* 63-edge.js */
+/* V1037 iPhone 右滑返回的震動。
+   iOS 沒有 navigator.vibrate；26.5 起也不能用程式觸發，只有「手指真的撥過系統開關」才會震（WebKit CheckboxInputType）。
+   所以在子頁面最左邊 24px 疊一排透明的真開關，從這裡起手右滑，手指拖過去時系統就會震一下。照 WebKit 的規則：
+   1. 開關要固定在螢幕上（放在 .phone，不放在會跟著手指移動的 #scr），不然手指跟它的相對位置不變，永遠撥不過去
+   2. 手指落在旋鈕上時，要再往右拖「寬度的 40%」才會翻：寬 200 → 約 80px
+   3. 手指放下 0.2 秒後才開始追蹤；每顆開關只記得第一次碰到的位置，所以每次用完就換新的
+   4. 開關會吃掉那根手指的觸控，瀏覽器不會幫忙捲動、也不會點到底下 → 上下捲動和點按由這裡代勞
+   Android 直接用 navigator.vibrate，不需要這個。 */
+(function(){
+ const force=/[?&]hap=sw/.test(location.search);if('vibrate' in navigator&&!force)return;
+ const H=44,W=200,HIT=24,TOP=100,st=document.createElement('style');
+ st.textContent='.edgs{position:absolute;left:0;top:0;width:0;height:0;z-index:5}.edgs>input.edg{position:absolute!important;left:0;width:'+W+'px;height:'+H+'px;min-width:0;margin:0;padding:0;border:0;background:none;opacity:.011;clip-path:inset(0 '+(W-HIT)+'px 0 0);touch-action:none;-webkit-tap-highlight-color:transparent}';
+ document.head.appendChild(st);
+ const ph=document.querySelector('.phone');let tm=0,box=null,d=null,fl=0;
+ const want=()=>S.stack.length>1&&!document.querySelector('#onb');
+ const sync=fresh=>{tm=0;if(d)return later();if(box&&(fresh||!want())){box.remove();box=null}if(!want()||box)return;
+  box=document.createElement('div');box.className='edgs';box.setAttribute('aria-hidden','true');
+  for(let y=TOP;y+H<=ph.clientHeight;y+=H){const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.className='edg';i.tabIndex=-1;i.style.top=y+'px';box.appendChild(i)}ph.appendChild(box)};
+ const later=f=>{clearTimeout(tm);tm=setTimeout(()=>sync(f),f?320:140)};
+ const _r=render;render=function(){const r=_r.apply(this,arguments);if((S.stack.length>1)!==!!box)later();return r};
+ const under=(x,y)=>{if(box)box.style.display='none';const u=document.elementFromPoint(x,y);if(box)box.style.display='';return u};
+ const scroller=u=>{for(;u&&u!==ph;u=u.parentElement){const o=getComputedStyle(u).overflowY;if((o=='auto'||o=='scroll')&&u.scrollHeight>u.clientHeight+1)return u}return null};
+ const isE=e=>e.target.classList&&e.target.classList.contains('edg');
+ document.addEventListener('pointerdown',e=>{cancelAnimationFrame(fl);if(!isE(e))return;d={x:e.clientX,y:e.clientY,t:e.timeStamp,m:0,s:null,v:0,ly:e.clientY,lt:e.timeStamp,hold:0};const u=under(e.clientX,e.clientY);d.u=u;d.sc=scroller(u)},true);
+ document.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.m&&Math.hypot(dx,dy)>8){d.m=1;if(Math.abs(dy)>Math.abs(dx)&&d.sc){d.s=d.sc.scrollTop+dy;}}
+  if(d.s!=null){d.sc.scrollTop=d.s-dy;const k=e.timeStamp-d.lt;if(k>0)d.v=.6*d.v+.4*(d.ly-e.clientY)/k;d.ly=e.clientY;d.lt=e.timeStamp}},true);
+ const up=e=>{const g=d;if(!g)return;d=null;later(1);
+  if(g.s!=null){if(e.type=='pointerup'&&e.timeStamp-g.lt<60){let v=g.v*16,sc=g.sc;const f=()=>{sc.scrollTop+=v;v*=.955;if(Math.abs(v)>.3)fl=requestAnimationFrame(f)};fl=requestAnimationFrame(f)}return}
+  if(e.type=='pointerup'&&!g.m&&e.timeStamp-g.t<600&&g.u&&g.u.isConnected&&g.u.closest('#scr')){const f=g.u.closest('input,textarea');if(f)f.focus();g.u.click()}};
+ document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+ document.addEventListener('click',e=>{if(isE(e)){e.stopImmediatePropagation()}},true);
+ later();
 })();
 
 </script><script>/* 70-en.js */
