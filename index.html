@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1042",t:"2026/12/24 03:03"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
+<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1043",t:"2026/12/24 03:27"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>document.documentElement.style.background='#050c22';/* 目前是哪一位示範學生（登入頁用學號切換，見 new/39-two.js） */window.STUS={s01:{id:'s01',nm:'大倉咪',mk:'大○咪',no:'11200000',nos:'1120 0000',cls:'應外四忠',mail:'student@ocu.edu.tw',tel:'0912 345 678',car:'KLM-5821'},s42:{id:'s42',nm:'小倉咪',mk:'小○咪',no:'11200001',nos:'1120 0001',cls:'應外四孝',mail:'student2@ocu.edu.tw',tel:'0912 345 679',car:'ABC-5678'}};window.STU=Object.assign({},STUS[(function(){try{return localStorage.getItem('ocue_stu')=='s42'?'s42':'s01'}catch(e){return 's01'}})()])</script><script>(function(){try{var sa=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode:standalone)').matches);if(!sa)return;var h=document.documentElement,w=Math.min(screen.width,screen.height),t=Math.max(screen.width,screen.height);if(w<500){h.classList.add('sagap');h.style.setProperty('--SH',t+'px');h.style.background='#050b20'}}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OCue"><meta name="theme-color" content="#a9cdf3">
@@ -8666,6 +8666,9 @@ html[lang=en] .s1c,html[lang=en] .s1k{padding:0 13px;font-size:13.5px}
 .phone .s7 .c{font-size:12px!important;padding:5px 0!important;line-height:1.25!important}
 .phone .s7 .c b{font-size:12px!important;line-height:1.2!important;margin-bottom:2px}
 @media(max-width:370px){.phone .home .mut.r2 span{font-size:11px!important;letter-spacing:-.04em}.phone .s7 .c{font-size:11.5px!important}.phone .s7 .c b{font-size:11.5px!important}}
+/* 英文課名單字長，字放大會被切開，維持原字級 */
+html[lang="en"] .phone .s7 .c{font-size:10.5px!important;padding:4px 1px!important}
+html[lang="en"] .phone .s7 .c b{font-size:10px!important;letter-spacing:-.02em}
 </style><script>/* 39-two.js */
 /* ---------- 兩位示範學生（12/23） ----------
    登入頁用學號分辨：11200000 大倉咪（大○咪）、11200001 小倉咪（小○咪）。STU 在 base.html 最前面設定。
