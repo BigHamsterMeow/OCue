@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1043",t:"2026/12/24 03:27"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
+<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1044",t:"2026/12/24 16:28"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>document.documentElement.style.background='#050c22';/* 目前是哪一位示範學生（登入頁用學號切換，見 new/39-two.js） */window.STUS={s01:{id:'s01',nm:'大倉咪',mk:'大○咪',no:'11200000',nos:'1120 0000',cls:'應外四忠',mail:'student@ocu.edu.tw',tel:'0912 345 678',car:'KLM-5821'},s42:{id:'s42',nm:'小倉咪',mk:'小○咪',no:'11200001',nos:'1120 0001',cls:'應外四孝',mail:'student2@ocu.edu.tw',tel:'0912 345 679',car:'ABC-5678'}};window.STU=Object.assign({},STUS[(function(){try{return localStorage.getItem('ocue_stu')=='s42'?'s42':'s01'}catch(e){return 's01'}})()])</script><script>(function(){try{var sa=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode:standalone)').matches);if(!sa)return;var h=document.documentElement,w=Math.min(screen.width,screen.height),t=Math.max(screen.width,screen.height);if(w<500){h.classList.add('sagap');h.style.setProperty('--SH',t+'px');h.style.background='#050b20'}}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="OCue"><meta name="theme-color" content="#a9cdf3">
@@ -3304,6 +3304,7 @@ function briefMsg(md){md=md||LTODAY;if(S.boff||(S.bsk||{})[md])return null;const
  LC().recs.forEach(r=>lcCalc(r).tr.forEach(x=>{if(x.f=='我'&&!r.paid[x.key]&&r.rem&&r.rem[x.key])it.push(row('付款',`要給 ${esc(dn(x.t))} ${lcMoney(x.a)}（${esc(r.t)}）`))}));
  (LREP[md]||[]).forEach(r=>it.push(row('報告',`${r[0]} ${esc(r[1])}：${esc(r[2])}`)));
  (S.bcus||[]).forEach(c=>bcHits(c).forEach(h=>it.push(row(c.t,`${esc(h.n)}${h.d?'・'+esc(h.d):''}${h.p?'・'+esc(h.p):''}`))));
+ {const p=window.OCREQ&&md==LTODAY&&(S.role||'s')=='s'&&OCREQ.brief();if(p)it.push(row('準備',p))}
  if(it.some(Boolean)&&!off('停車')&&MP().list.some(m=>m.st=='已啟用')){const R=mpRec();if(R.L.length)it.push(row('停車',`機車建議停<b>樓梯 ${R.best}</b> 附近，離 ${R.L[0].t} ${esc(R.L[0].n)}（${R.L[0].b}）最近 <button class="chip" style="padding:2px 10px;font-size:12px;margin-left:2px" data-a="pkmap" data-v="${R.best}">看地圖</button>`))}
  const ni=it.filter(Boolean);if(!ni.length)return null;const w=off('天氣')?null:LWX[md];
  return `<b>早安，今天要留意的事：</b>${it.join('')}${w?`<div class="mut" style="margin-top:10px;font-size:13px;line-height:1.6">今日 ${w.lo}–${w.hi}°C，降雨機率 ${w.rain}%${w.rain>=40?'，出門記得帶傘':''}</div>`:''}`}
@@ -5865,7 +5866,8 @@ const EXP={'英美文化(一)':[['期中考',84]],'進階秘書英文':[['期中
 
 /* 成績（只有自己看得到） */
 const GR0={'英美文化(一)':[90,86,84,null],'進階秘書英文':[91,90,82,null],'英文短篇小說':[88,85,null],'科技與時事':[92,86.5,90,null],'社會導論-媒體':[87,83,null],'觀光外語溝通':[89,null,null],'服務學習(一)':[95,88,null],'英語會話':[93,92,null],'人文導論-歷史':[85,80,86,null],'地勤服務(一)':[90,95,78,null],'文法與習作':[81,76,74,null],'實務專題(一)':[90,null]};
-const LGR=n=>{const c=LCAT(n),gr=(c&&c.gr)||[['專題進度',50],['期末成果',50]],v=GR0[n]||[];return gr.map((g,i)=>[g[0],g[1],v[i]==null?null:v[i]])};
+const LGR=n=>{const v=GR0[n]||[],rq=window.OC&&OC.reqByName&&OC.reqByName(n);/* 老師輸入過配分：s＝分數存在第幾格，改名稱、調順序都不會對錯 */if(rq)return rq.it.map(x=>[x.n,x.w,v[x.s]==null?null:v[x.s]]);if(window.OC&&OC.reqNone&&OC.reqNone(n))return [];const c=LCAT(n),gr=(c&&(c._gr0||c.gr))||[['專題進度',50],['期末成果',50]];return gr.map((g,i)=>[g[0],g[1],v[i]==null?null:v[i]])};
+const LWT=e=>{let w=String(e.w||'');LGR(e.c).forEach(g=>{const i=w.indexOf(g[0]+' ');if(i>=0)w=w.slice(0,i)+g[0]+' '+w.slice(i+g[0].length+1).replace(/^\d+(\.\d+)?%/,g[1]+'%')});return w};
 const LAVG=n=>{const L=LGR(n).filter(x=>x[2]!=null),w=L.reduce((a,x)=>a+x[1],0);return w?{v:Math.round(L.reduce((a,x)=>a+x[1]*x[2],0)/w*10)/10,w}:null};
 
 /* 出缺勤 */
@@ -5920,7 +5922,7 @@ SC.lms=function(){lmInit();const t=S.lmtab||'crs';
 function lmExamList(only){const L=EX.filter(e=>!only||e.c==only);const R=LMN.map(n=>[n,LATT(n).h]).filter(x=>x[1]>=6);
  const risk=!only&&R.length?`<div class="card lmwarn"><div class="row" style="margin:0 0 6px"><div class="ico" style="background:#fff0d4;color:#d98200">${ic('warn',19)}</div><b class="sp">扣考提醒</b></div>${R.map(x=>`<div style="margin-top:8px"><div class="row" style="margin:0 0 5px;font-size:13.5px"><span class="sp">${esc(x[0])}</span><b>${x[1]} / 12 ${T('小時','hrs')}</b></div>${lmBar(x[1]/12,x[1]>=9?'#e0484f':'#f0a020')}<div class="mut" style="font-size:12px;margin-top:5px">${T('再曠課 '+Math.ceil((12-x[1])/1.5)+' 次就會扣考，不能參加期末考',Math.ceil((12-x[1])/1.5)+' more absences and you\'ll be barred from the final')}</div></div>`).join('')}</div>`:'';
  return risk+(L.length?L.map(e=>`<div class="card lmex"><div class="row" style="margin:0;align-items:flex-start"><div class="lmdd">${e.dd?`<b>${e.dd}</b><span>${T('天後','days')}</span>`:`<b style="font-size:16px">${T('今天','Today')}</b>`}</div><div class="sp" style="min-width:0">${only?'':`<b class="lmt1">${esc(e.c)}</b>`}<div class="row" style="margin:${only?0:4}px 0 0;gap:6px">${tab(ek(e.k),e.k=='小考'?'b':'p')}${e.on?tab('線上作答','g'):''}</div></div></div>
- <div class="lmkv">${[['時間',e.d+' '+e.tm],['地點',e.loc||LRM(e.c)],['座位',EN()?e.seat.replace(' 號',''):e.seat],['範圍',e.sc],['規定',e.rule],['配分',e.w]].map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
+ <div class="lmkv">${[['時間',e.d+' '+e.tm],['地點',e.loc||LRM(e.c)],['座位',EN()?e.seat.replace(' 號',''):e.seat],['範圍',e.sc],['規定',e.rule],['配分',LWT(e)]].map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
  ${e.ex?(S.lm.er&&S.lm.er[e.ex]?`<div><button class="btn o" style="width:100%;margin-top:10px" data-a="lmz" data-v="${e.ex}">${T('已交卷・查看紀錄','Submitted・view record')}</button>`:`<div><button class="btn" style="width:100%;margin-top:10px" data-a="lmz" data-v="${e.ex}">${T('前往作答','Go to exam')}</button>`):`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" style="flex:1;padding:9px 0" data-a="lmexlv" data-v="${esc(e.c)}">考試請假・補考</button><button class="btn o" style="flex:1;padding:9px 0" data-a="lmexask" data-v="${esc(e.c+' '+e.k)}">問助理怎麼準備</button>`}</div></div>`).join(''):`<div class="card mut" style="text-align:center">這門課沒有排定的考試</div>`)+(only?'':`<div class="note">考試時間與教室以授課老師公告為準・期末考週 6/14–6/18</div>`)}
 const lmBar=(p,c)=>`<div class="lmbar"><i style="width:${Math.min(100,Math.round(p*100))}%;background:${c||'var(--blue)'}"></i></div>`;
 
@@ -6197,7 +6199,7 @@ function tbPos(i){const s=tbEl();if(!s)return null;const b=s.children[i];if(!b||
 function tbSet(p,anim){const s=tbEl();if(!s||!p)return;const ind=s.querySelector('.lmti');ind.style.transition=anim?'transform .32s cubic-bezier(.2,.9,.3,1),width .32s cubic-bezier(.2,.9,.3,1)':'none';ind.style.transform=`translateX(${p.l}px)`;ind.style.width=p.w+'px'}
 function tbCenter(i,smooth){const s=tbEl();if(!s)return;const b=s.children[i];if(!b)return;const x=Math.max(0,b.offsetLeft-s.clientWidth/2+b.offsetWidth/2);s.scrollTo({left:x,behavior:smooth?'smooth':'auto'})}
 let tbPrev=null,tbSL=0;
-function tbSync(){const s=tbEl();if(!s)return;const i=LTABS.findIndex(x=>x[0]==(S.lmtt||'ov')),p=tbPos(i);s.scrollLeft=tbSL;if(tbPrev){tbSet(tbPrev,0);s.offsetWidth;requestAnimationFrame(()=>tbSet(p,1))}else tbSet(p,0);tbPrev=p;tbCenter(i,true);s.onscroll=()=>{tbSL=s.scrollLeft}}
+function tbSync(){const s=tbEl();if(!s)return;const i=LTABS.findIndex(x=>x[0]==(S.lmtt||'ov')),p=tbPos(i);s.scrollLeft=tbSL;if(tbPrev){tbSet(tbPrev,0);s.offsetWidth;requestAnimationFrame(()=>tbSet(p,1))}else tbSet(p,0);tbPrev=p;tbCenter(i,true);s.onscroll=()=>{tbSL=s.scrollLeft};/* 英文是畫好之後才翻譯，字寬會變，翻完再量一次 */if(document.documentElement.lang=='en')setTimeout(()=>{if(tbEl()!=s)return;const q=tbPos(i);tbSet(q,0);tbPrev=q;tbCenter(i,false)},30)}
 const _rd=render;render=function(){_rd.apply(this,arguments);try{if(lmIn){const pg=document.querySelector('#scr .lmpg');if(pg&&pg.animate)pg.animate([{transform:`translateX(${lmIn*36}%)`,opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.9,.3,1)'});lmIn=0}}catch(e){}try{wgInit();tbSync();const on=!!(S.lm&&S.lm.qz&&S.lm.qz.st=='doing'&&cur()=='lmq');document.querySelector('.phone').classList.toggle('lmqon',on)}catch(e){}};
 
 /* 入口：校園服務、我的校園 */
@@ -8669,6 +8671,11 @@ html[lang=en] .s1c,html[lang=en] .s1k{padding:0 13px;font-size:13.5px}
 /* 英文課名單字長，字放大會被切開，維持原字級 */
 html[lang="en"] .phone .s7 .c{font-size:10.5px!important;padding:4px 1px!important}
 html[lang="en"] .phone .s7 .c b{font-size:10px!important;letter-spacing:-.02em}
+</style><style>.rqbar{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;margin:2px 0 10px}
+.rqbar i{display:block;height:100%}
+.rqlg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;line-height:1.5}
+.rqlg span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.rqno{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 13px/1 Inter,sans-serif;font-style:normal;margin-right:9px}
 </style><script>/* 39-two.js */
 /* ---------- 兩位示範學生（12/23） ----------
    登入頁用學號分辨：11200000 大倉咪（大○咪）、11200001 小倉咪（小○咪）。STU 在 base.html 最前面設定。
@@ -8859,11 +8866,18 @@ OC.absOf=(cid,sid)=>{const c=OC.course(cid);if(!c)return {h:0,L:[]};let L=[];con
  const h=L.reduce((s,x)=>s+(x[1]=='曠課'?1.5:x[1]=='請假'?1:0),0);return {h,L:L.sort((a,b)=>OC.mdNum(b[0])-OC.mdNum(a[0]))}};
 /* 成績簿：示範同學用學生端的 GR0，其他同學用算式 */
 OC.gradeItems=cid=>{const c=OC.course(cid);if(!c)return [];try{return (LMX.LGR(c.n)||[]).map(x=>[x[0],x[1]])}catch(e){return [['平時成績',40],['期中考',30],['期末考',30]]}};
-OC.gradeOf=(cid,sid)=>{const c=OC.course(cid),it=OC.gradeItems(cid),gb=(load().gb[cid]||{})[sid];
+/* 課堂要求（老師輸入的配分）：db.req[課程]＝{it:[{n 名稱,w 百分比,s 分數存在第幾格}],…} */
+OC.reqOf=cid=>((load().req||{})[cid])||null;
+OC.reqByName=n=>{const R=load().req;if(!R)return null;const c=OC.courseByName(n);return c&&R[c.id]||null};
+const REQ_NEW=['西洋文學導讀'];/* 【DEVONLY】展示用：這門課老師還沒輸入配分 */
+OC.reqNone=n=>REQ_NEW.includes(n)&&!OC.reqByName(n);
+OC.gradeBase=cid=>{const n=OC.cname(cid);try{const c=CAT.find(x=>x.n==n);return (c&&(c._gr0||c.gr))||[['專題進度',50],['期末成果',50]]}catch(e){return []}};
+OC.gradeSlots=cid=>{const r=OC.reqOf(cid);return r?r.it.map(x=>x.s):OC.gradeItems(cid).map((x,i)=>i)};
+OC.gradeOf=(cid,sid)=>{const c=OC.course(cid),it=OC.gradeBase(cid),gb=(load().gb[cid]||{})[sid];
  let v;if(OC_REAL(sid)){v=((sid=='s42'?TWO.gr:OC.BA?OC.BA.gr:LMX.GR0)[c.n]||[]).slice()}else{v=it.map((x,i)=>i<it.length-1&&i<2?62+rnd(sid+c.n+i,36):null)}
- if(gb)Object.keys(gb).forEach(i=>{const x=gb[i];v[+i]=x===''||x==null?null:+x});return it.map((x,i)=>v[i]==null?null:v[i])};
+ if(gb)Object.keys(gb).forEach(i=>{const x=gb[i];v[+i]=x===''||x==null?null:+x});return OC.gradeSlots(cid).map(k=>v[k]==null?null:v[k])};
 /* 老師改過的分數：{第幾項: 分數}，'' 代表老師清掉了（未登錄） */
-OC.setGrade=(cid,sid,i,val)=>{const d=load();const g=(d.gb[cid]=d.gb[cid]||{});const L=(g[sid]=g[sid]&&!Array.isArray(g[sid])?g[sid]:{});L[i]=val===''||val==null?'':+val;save();OC.emit('gb',{cid,sid})};
+OC.setGrade=(cid,sid,i,val)=>{const d=load();i=OC.gradeSlots(cid)[i];if(i==null)return;const g=(d.gb[cid]=d.gb[cid]||{});const L=(g[sid]=g[sid]&&!Array.isArray(g[sid])?g[sid]:{});L[i]=val===''||val==null?'':+val;save();OC.emit('gb',{cid,sid})};
 
 OC.real=OC_REAL;OC.seed_=seed;
 /* ---------- 變更通知：同一台電腦的其他分頁即時收到 ---------- */
@@ -9479,6 +9493,8 @@ function pull(){const db=OC.db(),L=X();if(!L.HX)return;try{L.lmInit()}catch(e){}
  /* 13. 成績簿 */
  Object.keys(db.gb).forEach(cid=>{if(!isMine(cid))return;const v=(db.gb[cid]||{})[ME];if(!v)return;const c=cn(cid);const G=L.GR0[c]=L.GR0[c]||[];let ch=0;Object.keys(v).forEach(i=>{const x=v[i];const nv=x===''||x==null?null:+x;if(G[+i]!==nv){G[+i]=nv;ch=1}});
   if(ch)once('gb:'+cid+':'+JSON.stringify(v),old=>{sNotif({c:'課程',t:'成績',k:'g',h:c+' 成績有更新',b:'到課程的「成績」分頁查看・只有你自己看得到',go:'lmgo:'+c},old)})});
+ /* 13b. 課堂要求：老師輸入或修改配分 */
+ Object.keys(db.req||{}).forEach(cid=>{if(!isMine(cid))return;const q=db.req[cid];if(!q||!q.it)return;const c=cn(cid),h=c+(q.nw&&q.v==1?' 公布了成績配分':' 更新了成績配分'),b=q.it.map(x=>x.n+' '+x.w+'%').join('、');once('req:'+cid+':'+q.v,old=>{sNotif({c:'課程',t:'課堂要求',k:'b',h,b,go:'lmgo:'+c},old);if(!old)banner(h,b,'lmgo:'+c)})});
  /* 14. 課堂互動：老師發起時，正在上這堂課的學生會跳出來 */
  const now=L.LNOW&&L.LNOW();db.live.forEach(x=>{if(x.st!='open'||!isMine(x.cid))return;const c=cn(x.cid);if(!now||now[2]!=c||examOn())return;if(D()['live:'+x.id])return;D()['live:'+x.id]=1;
   if(x.k=='pick'&&x.pick!=ME){sNotif({c:'課程',t:'課堂互動',k:'b',h:c+'：老師抽到 '+((OC.user(x.pick)||{}).n||'同學'),b:x.q},0);return}
@@ -9661,7 +9677,7 @@ function head(){let h='';try{h=OC._sHome.call(SC)}catch(e){h=''}const i=h.indexO
  return h.replace('<div class="hs">YOUR CAMPUS,<br>ASSISTANCE.</div>','<div class="hs">FACULTY<br>WORKSPACE.</div>')}
 const COL=['#4c9bf5','#38c08e','#a46be0','#f0a020'];
 TSC.home=function(){if(S.em&&S.emshow)return emView();const td=OC.todayOf(me()),live=OC.liveOf(me()),lv=T.lvPend().length,ng=T.needGrade(),um=T.unread().length,sv=T.svPend().length;
- const pend=[[lv,'張假單待審核','tlv',''],[ng,'份作業待批改','tgrade',''],[um,'則學生訊息未讀','tab','msg'],[sv,'份問卷待核准','tsv','']].filter(x=>x[0]);
+ const pend=[[lv,'張假單待審核','tlv',''],[ng,'份作業待批改','tgrade',''],[um,'則學生訊息未讀','tab','msg'],[sv,'份問卷待核准','tsv',''],[OC.reqTodo?OC.reqTodo().length:0,'門課還沒輸入配分','treqs','']].filter(x=>x[0]);
  const liveC=live?(()=>{const rc=T.rcToday(live.c.id);const p=rc?Object.keys(rcPresent(rc)).length:0,n=OC.roster(live.c.id).length;return `<div class="lvhw"><button class="lvh" data-a="tlivego" data-v="${live.c.id}"><i class="lvd"></i><div class="sp" style="min-width:0"><div class="lvk">上課中・${live.from}–${live.to}</div><b class="lmt1">${esc(live.c.n)}</b></div>${rc?(rc.st=='open'?tab('點名中 '+p+'/'+n,'b'):tab('已點名','g')):tab('還沒點名','')}${ic('chev',15)}</button></div>`})():'';
  return head()+`<div class="hch">${hcList().map(q=>`<button data-a="ask" data-v="${q}">${q}</button>`).join('')}</div>${liveC}
 <div class="hg"><div class="gc"><div class="row"><div class="sp"><span class="mut">今天</span><div class="dt">6.1 <small>週二</small></div></div><button class="ab" data-a="tgo" data-v="tsched" aria-label="授課課表">${ic('chev',16)}</button></div>
@@ -9711,7 +9727,7 @@ const TCT={
  qz:c=>{const Q=OC.find('qz',q=>q.cid==c.id),E=OC.find('ex',e=>e.cid==c.id&&!e.qid);
   return `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" style="flex:1" data-a="tqznew" data-v="${c.id}">出線上測驗</button><button class="btn o" style="flex:1" data-a="texnew" data-v="${c.id}">紙本考試資訊</button></div>`+
   (Q.length?UI.sec('線上測驗與考試')+`<div class="card" style="padding:2px 14px">${Q.map(q=>{const a=qaOf(q);return UI.row('tqz',q.id,'exam',esc(q.t),q.open+' 開放・'+q.min+' 分鐘・已交卷 '+a.length+' / '+OC.roster(c.id).length,a.some(x=>x.lv)?tab('有離開紀錄','y'):'')}).join('')}</div>`:'')+
-  (E.length?UI.sec('紙本考試')+E.map(e=>`<div class="card lmex"><div class="row" style="margin:0 0 6px">${tab(e.k,'p')}<b class="sp">${esc(e.d)}</b><button class="chip" data-a="texedit" data-v="${e.id}">修改</button></div>${UI.kv([['時間',esc(e.tm)],['地點',esc(e.loc||OC.room(c.id))],['座位',esc(e.seat||'')],['範圍',esc(e.sc||'')],['規定',esc(e.rule||'')],['配分',esc(e.w||'')]])}</div>`).join(''):'')||UI.empty('還沒有考試','')},
+  (E.length?UI.sec('紙本考試')+E.map(e=>`<div class="card lmex"><div class="row" style="margin:0 0 6px">${tab(e.k,'p')}<b class="sp">${esc(e.d)}</b><button class="chip" data-a="texedit" data-v="${e.id}">修改</button></div>${UI.kv([['時間',esc(e.tm)],['地點',esc(e.loc||OC.room(c.id))],['座位',esc(e.seat||'')],['範圍',esc(e.sc||'')],['規定',esc(e.rule||'')],['配分',esc((()=>{const x=OC.gradeItems(c.id).find(g=>String(e.w||'').includes(g[0]));return x?x[0]+' '+x[1]+'%':e.w||''})())]])}</div>`).join(''):'')||UI.empty('還沒有考試','')},
  ds:c=>{const L=dsList(c);return `<button class="btn" style="width:100%;margin-bottom:12px" data-a="tdsf" data-v="${c.id}">發起討論</button>`+(L.length?L.map(d=>`<button class="card lmann" data-a="tds" data-v="${esc(d.key)}"><div class="row" style="margin:0 0 4px">${d.pin?tab('置頂',''):''}<b class="sp lmt1">${esc(d.t)}</b><span class="mut" style="font-size:12px">${esc(d.tm)}</span></div><div class="mut lmcl2" style="font-size:13px;line-height:1.6">${esc(d.b)}</div><div class="mut" style="font-size:12px;margin-top:8px">${d.rp.length} 則回覆${d.rp.length&&d.rp[d.rp.length-1][0]!='__t'?'・最新是學生的回覆':''}</div></button>`).join(''):UI.empty('還沒有討論','發起討論後，學生可以回覆，也可以匿名'))},
  gr:c=>{const it=OC.gradeItems(c.id),R=OC.roster(c.id),av=it.map((x,i)=>{const v=R.map(u=>OC.gradeOf(c.id,u.id)[i]).filter(v=>v!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null});
   return `<div class="card">${it.map((x,i)=>`<div style="margin:4px 0 12px"><div class="row" style="margin:0 0 5px;font-size:14px"><span class="sp">${esc(x[0])}<span class="mut" style="font-size:12px">　${x[1]}%</span></span><b>${av[i]==null?'<span class="mut" style="font-weight:400">未登錄</span>':'平均 '+av[i]}</b></div>${UI.bar(av[i]==null?0:av[i]/100)}</div>`).join('')}</div><button class="btn" style="width:100%" data-a="tgb" data-v="${c.id}">登錄成績</button><div class="note">成績只有老師和學生本人看得到，不會傳給 AI</div>`},
@@ -10016,7 +10032,7 @@ TACT.tdsrep=()=>{const x=((document.getElementById('tdsr')||{}).value||'').trim(
 
 /* ======================= 成績簿 ======================= */
 TACT.tgbsel=()=>tgo('tgbsel');
-SC.tgbsel=()=>hero('成績登錄','選一門課',1)+`<div class="pad">${C().map(c=>`<button class="card lmcc" data-a="tgb" data-v="${c.id}"><i class="lmcb" style="background:#4c9bf5"></i><div class="sp"><b>${esc(c.n)}</b><div class="mut" style="font-size:12.5px">${OC.gradeItems(c.id).map(x=>x[0]+' '+x[1]+'%').join('・')}</div></div>${ic('chev',16)}</button>`).join('')}</div>`;
+SC.tgbsel=()=>hero('成績登錄','選一門課',1)+`<div class="pad">${C().map(c=>`<button class="card lmcc" data-a="tgb" data-v="${c.id}"><i class="lmcb" style="background:#4c9bf5"></i><div class="sp"><b>${esc(c.n)}</b><div class="mut" style="font-size:12.5px">${OC.gradeItems(c.id).map(x=>x[0]+' '+x[1]+'%').join('・')||'還沒輸入配分'}</div></div>${ic('chev',16)}</button>`).join('')}</div>`;
 TACT.tgb=cid=>{S.tgc=cid;tgo('tgb')};
 SC.tgb=function(){const c=OC.course(S.tgc);if(!c)return hero('成績','',1);const it=OC.gradeItems(c.id),R=OC.roster(c.id);
  return hero('成績登錄',c.n,1)+`<div class="pad"><div class="mut" style="font-size:12.5px;margin:0 6px 10px;line-height:1.6">輸入後自動儲存；學生會在課程的「成績」分頁看到自己的分數（只有本人看得到）</div><div class="tgbw"><table class="tgbt"><thead><tr><th>學生</th>${it.map(x=>`<th>${esc(x[0])}<small>${x[1]}%</small></th>`).join('')}<th>加權</th></tr></thead><tbody>${R.map(u=>{const g=OC.gradeOf(c.id,u.id);let w=0,s=0;it.forEach((x,i)=>{if(g[i]!=null){w+=x[1];s+=x[1]*g[i]}});return `<tr><td>${esc(u.n)}${u.demo?'<i class="dot" style="background:var(--blue);display:inline-block;margin-left:4px"></i>':''}</td>${it.map((x,i)=>`<td><input class="tgbi" inputmode="decimal" data-gb="${c.id}|${u.id}|${i}" value="${g[i]==null?'':g[i]}"></td>`).join('')}<td><b>${w?Math.round(s/w*10)/10:'—'}</b></td></tr>`}).join('')}</tbody></table></div><div class="note">藍點是示範同學；空白代表還沒登錄</div></div>`};
@@ -10990,7 +11006,7 @@ let Q0=null,REP=[];/* 上一題（給「那…呢」用） */
 const opt=(t,L)=>{const r=R(t,L.map((x,i)=>b('ask',x,x,1)).join(''));r.nt=1;return r};
 function run(i,q,ctx){const c=crs(q)||(ctx&&ctx.c)||null,r=i.f(q,c);if(!r)return null;Q0={i,c,q,ts:Date.now(),role:S.role||'s'};
  /* 同一題 3 分鐘內問 3 次：代表沒幫上忙 */
- REP=REP.filter(x=>Date.now()-x[1]<18e4);REP.push([i.id,Date.now()]);if(REP.filter(x=>x[0]==i.id).length>=3&&!i.o.hot){r[0]+='<br><br>好像一直沒答到你要的，你是卡在哪一步？可以換個說法告訴我，或直接問負責的單位。';REP=[]}
+ REP=REP.filter(x=>Date.now()-x[1]<18e4);const rk=CTX.includes(i.id)?i.id+key(q):i.id;REP.push([rk,Date.now()]);if(REP.filter(x=>x[0]==rk).length>=3&&!i.o.hot){r[0]+='<br><br>好像一直沒答到你要的，你是卡在哪一步？可以換個說法告訴我，或直接問負責的單位。';REP=[]}
  return r}
 const role_=()=>S.role=='t'||S.role=='a'?S.role:'s';
 function small(q){const t=key(q);
@@ -11022,7 +11038,7 @@ function qa(q0){const raw=String(q0||'').trim();if(!raw||raw.length>80)return nu
  {const m=key(q).match(/^(?:那|那麼|然後|還有)?(.{1,10}?)(?:呢|咧|的呢)$/)||key(q).match(/^那(.{1,10}?)(?:嗎)?$/);
   if(m&&Q0&&Q0.role==(S.role||'s')&&Date.now()-Q0.ts<6e5&&S.chat.length>1){const c=role=='s'?crs(m[1]):tc(m[1]),k=lvk(m[1])||(/假$/.test(m[1])&&LV[m[1]]?m[1]:'');
    if(k&&/^S(02|53|54)$/.test(Q0.i.id))return run(DB.s.find(x=>x.id=='S02'),k+'怎麼請');
-   if(c&&/^(S01|S14|S15|S16)$/.test(Q0.i.id))return run(Q0.i,Q0.q.replace(Q0.c||'\u0000','')+(role=='s'?c:c.n));
+   if(c&&CTX.includes(Q0.i.id))return run(Q0.i,Q0.q.replace(Q0.c||'\u0000','')+(role=='s'?c:c.n));
    if(dayOf(m[1])&&Q0.i.id=='S16')return run(Q0.i,m[1]+(/沒課|空堂|空檔/.test(Q0.q)?'空堂':'有什麼課'));
    if(c&&Q0.i.id=='T34')return run(Q0.i,c.n+'班平均')}}
  /* 一句話問兩件事：兩邊都認得才拆 */
@@ -11034,7 +11050,137 @@ const _a=aiRemind;aiRemind=function(q){if(!IN){try{const r=qa(q);if(r)return r;c
   if(n!=String(q||'').trim()&&!DO.test(String(q))&&!OC.crisis(q)){const r2=D(n);if(r2)return r2}}catch(e){console.warn('qa',e)}}return _a.apply(this,arguments)};
 /* 原本只要有「課」「今天」就給課表，容易答非所問：真的在問課表才給，其他的給選項 */
 const _r=reply;reply=function(q){const t=key(nz(q));if((S.role||'s')=='s'&&/怎麼走|在哪棟|在幾樓|廁所|電梯|教室在哪|哪一棟/.test(t)&&!engine(q))return R(/^教室在哪/.test(t)?'要找哪間教室？告訴我課名或教室號碼就可以，例如「英美文化在哪」「133 教室在哪」。':'可以在校園地圖上找大樓、教室、電梯和無障礙坡道。',b('go','cmap','打開校園地圖'),b('ask','今天有什麼課？','看今天的教室',1));if((S.role||'s')=='s'&&/課|今天/.test(t)&&!KEY.some(k=>k[0].length>1&&k[0]!='今天'&&t.includes(k[0]))&&!/什麼課|有課|哪些課|幾堂|上課|什麼事|做什麼|今天要/.test(t)&&!engine(q)&&!featQ(q)&&!/^(今天|今日|明天)?(的)?(課|課表|行程)?$/.test(t))return opt('這個問題我還不太確定你的意思，你是想問這些嗎？',['今天有什麼課？','我還可以缺幾次課','最近有停課嗎？']);return _r.apply(this,arguments)};
-window.QA={rank,nz,qa,DB,dayOf,last:()=>Q0,clr:()=>{Q0=null;REP=[]}};
+const CTX=['S01','S14','S15','S16'];
+window.QA={ctx:CTX,add:(r,L)=>DB[r].unshift(...comp(L)),rank,nz,qa,DB,dayOf,last:()=>Q0,clr:()=>{Q0=null;REP=[]}};
+})();
+
+</script><script>/* 75-req.js */
+/* ---------- V1044 課堂要求與期中期末準備 ----------
+   老師自己輸入每門課的配分（合計一定要 100%）和課堂規定 → 修課學生馬上收到通知
+   學生端照配分算：想拿幾分、剩下的要考幾分，並排出期中期末的準備順序；助理也答得出來
+   ・學生不能改配分，也不讓 AI 猜；老師還沒輸入的課，直接說還不能估算
+   ・全部在手機上計算，成績不傳給 AI，也不給同學看；結果只是估算，正式成績以老師公布的為準
+   ・每次修改都留紀錄（學期、時間、改之前的配分），已登錄的分數照新配分重算 */
+(function(){
+const T=(z,e)=>(document.documentElement.lang=='en'?e:z),SEMN='115-2',PASS=60;
+const EXN={'案例報告':'Case report','期末專題':'Final project','課堂參與':'Participation','新聞心得':'News reflections','小組簡報':'Group presentation','期末測驗':'Final test','平時作業':'Coursework','小考':'Quizzes','期中考':'Midterm','期末考':'Final exam','閱讀討論':'Reading discussion','創作練習':'Creative writing','期末分享':'Final sharing','課堂討論與參與':'Discussion & participation','小組口頭報告':'Group oral report','課堂討論':'Class discussion','案例心得':'Case reflections','期末報告':'Final report','情境演練':'Role-play','導覽報告':'Guided-tour report','服務時數與出席':'Service hours & attendance','計畫書與反思':'Plan & reflection','成果分享':'Showcase','課堂口說參與':'Speaking participation','對話演練':'Dialogue practice','期末口試':'Final oral exam','讀書心得':'Reading reflections','期中報告':'Midterm report','演練與出席':'Practice & attendance','服儀檢查':'Grooming check','每週習作':'Weekly exercises','專題進度':'Project progress','期末成果':'Final outcome','出席':'Attendance','報告':'Report','專題':'Project','作業':'Assignments'};
+const iN=n=>T(n,EXN[n]||n),cN=n=>{try{return T(n,typeof tr=='function'?tr(n):n)}catch(e){return n}};
+const r1=x=>Math.round(x*10)/10,b=(a,v,t,o)=>`<button class="btn${o?' o':''}" style="width:100%;margin-top:8px" data-a="${a}" data-v="${esc(v||'')}">${t}</button>`;
+
+/* 課程查詢頁的「評分方式」也跟著老師輸入的走 */
+let sig='';function apply(){const R=OC.db().req||{},k=JSON.stringify(R)+OC.db().courses.length;if(k==sig)return;sig=k;OC.db().courses.forEach(c=>{const x=CAT.find(y=>y.n==c.n);if(!x)return;if(!x._gr0)x._gr0=x.gr;const r=R[c.id];x.gr=r?r.it.map(y=>[y.n,y.w]):x._gr0})}
+const _rd=render;render=function(){try{apply()}catch(e){console.warn('req',e)}return _rd.apply(this,arguments)};
+
+/* ======================= 老師端：輸入 ======================= */
+const mine=()=>OC.myCourses(S.uid);
+OC.reqTodo=()=>mine().filter(c=>OC.reqNone(c.n));
+const AIO=[['依作業規定','Depends on the assignment'],['可以輔助，要註明','Allowed with disclosure'],['不可以使用','Not allowed']];
+const PRE=['出席','課堂參與','平時作業','小考','報告','期中考','期末考','專題'];
+const sum=f=>f.it.reduce((a,x)=>a+(+x.w||0),0);
+function open(cid){const r=OC.reqOf(cid),c=OC.course(cid);if(!c)return;const it=r?r.it.map(x=>Object.assign({},x)):OC.gradeItems(cid).map((x,i)=>({n:x[0],w:x[1],s:i}));
+ S.rq={cid,it:it.length?it:[{n:'',w:''}],ab:r?r.ab||'':'',lt:r?r.lt||'':'',ai:r?r.ai||'':'',nt:r?r.nt||'':''};S.stack.push('treqf');K=0;render()}
+function rd(){const f=S.rq;if(!f)return;document.querySelectorAll('#scr [data-rq]').forEach(e=>{const p=e.dataset.rq.split(':');if(p[1]!=null){const x=f.it[+p[0]];if(x)x[p[1]]=p[1]=='w'?e.value.replace(/[^\d.]/g,''):e.value.trim()}else f[p[0]]=e.value.trim()})}
+const totH=f=>{const s=r1(sum(f)),d=r1(100-s);return `<div class="row" style="margin:0 0 6px"><b class="sp">${T('合計','Total')} ${s}%</b><span style="font-size:13px;font-weight:600;color:${d==0?'#1a9d62':'#e0484f'}">${d==0?T('剛好 100%','Adds up to 100%'):d>0?T('還差 '+d+'%',d+'% left'):T('多了 '+(-d)+'%',(-d)+'% over')}</span></div>${UI.bar(Math.min(1,s/100),d==0?'#38c08e':d<0?'#e0484f':'var(--blue)')}`};
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.rq||!S.rq)return;rd();const h=document.getElementById('rqtot');if(h)h.innerHTML=totH(S.rq)});
+SC.treqs=()=>hero(T('課堂要求與配分','Course requirements'),T('每門課由授課老師自己輸入','Entered by the instructor of each course'),1)+`<div class="pad">${mine().map(c=>{const no=OC.reqNone(c.n),r=OC.reqOf(c.id);return `<button class="card lmcc" data-a="treqf" data-v="${c.id}"><i class="lmcb" style="background:${no?'#f0a020':'#38c08e'}"></i><div class="sp" style="min-width:0"><b>${esc(cN(c.n))}</b><div class="mut" style="font-size:12.5px;margin-top:3px;line-height:1.6">${no?T('還沒輸入，學生看不到配分，也不能估算成績','Not entered yet. Students can’t see weights or estimates'):OC.gradeItems(c.id).map(x=>esc(iN(x[0]))+' '+x[1]+'%').join('・')}</div><div style="margin-top:7px">${no?tab(T('還沒輸入','Not entered'),'y'):tab(r?T('更新於 ','Updated ')+r.tm:T('已輸入','Entered'),'g')}</div></div>${ic('chev',16)}</button>`}).join('')}<div class="note">${T('送出後，修課學生會收到通知，準備順序也會跟著重算','Students are notified, and their study order is recalculated')}</div></div>`;
+SC.treqf=function(){const f=S.rq,c=f&&OC.course(f.cid);if(!c)return hero(T('課堂要求','Requirements'),'',1);
+ const other=mine().filter(x=>x.id!=c.id&&!OC.reqNone(x.n));
+ return hero(T('課堂要求','Requirements'),cN(c.n)+'・'+SEMN,1)+`<div class="pad"><div class="card"><b>${T('成績怎麼算','How the grade is calculated')}</b><div class="mut" style="font-size:12.5px;margin:3px 0 10px">${T('由您自己輸入，合計要剛好 100%','You enter the weights; they must add up to 100%')}</div>
+ ${f.it.map((x,i)=>`<div class="row" style="margin:0 0 8px;gap:8px"><input class="field" data-rq="${i}:n" maxlength="14" placeholder="${T('項目，例如：期末報告','Item, e.g. Final report')}" value="${esc(x.n)}" style="flex:1;min-width:0;margin:0"><input class="field" data-rq="${i}:w" inputmode="decimal" maxlength="4" placeholder="0" aria-label="${T('百分比','Percent')}" value="${esc(String(x.w))}" style="width:62px;flex:none;margin:0;text-align:center"><span class="mut" style="flex:none">%</span><button class="chip" data-a="rqdel" data-v="${i}" aria-label="${T('移除','Remove')}" style="flex:none;padding:8px 11px">${T('移除','Remove')}</button></div>`).join('')}
+ <div class="tchs" style="margin:2px 0 14px">${PRE.filter(p=>!f.it.some(x=>x.n==p)).map(p=>`<button type="button" class="chip" data-a="rqadd" data-v="${p}">＋ ${esc(iN(p))}</button>`).join('')}<button type="button" class="chip" data-a="rqadd" data-v="">＋ ${T('自己填','Custom')}</button></div>
+ <div id="rqtot">${totH(f)}</div>
+ ${other.length?`<div class="mut" style="font-size:12.5px;margin:14px 0 6px">${T('從我的其他課複製','Copy from another course')}</div><div class="tchs">${other.map(x=>`<button type="button" class="chip" data-a="rqcp" data-v="${x.id}">${esc(cN(x.n))}</button>`).join('')}</div>`:''}</div>
+ <div class="card"><b>${T('課堂規定（選填）','Class rules (optional)')}</b>${UI.lbl(T('出席','Attendance'))}<input class="field" data-rq="ab" maxlength="40" placeholder="${T('例如：遲到 15 分鐘以上算缺席','e.g. 15+ minutes late counts as absent')}" value="${esc(f.ab)}">
+ ${UI.lbl(T('遲交','Late work'))}<input class="field" data-rq="lt" maxlength="40" placeholder="${T('例如：遲交一天扣 10%，最多三天','e.g. −10% per day, up to 3 days')}" value="${esc(f.lt)}">
+ ${UI.lbl(T('AI 工具','AI tools'))}${UI.chips('rqai',AIO.map(x=>[x[0],T(x[0],x[1])]),f.ai)}
+ ${UI.lbl(T('其他要求','Other requirements'))}<textarea class="field" data-rq="nt" rows="2" maxlength="80" placeholder="${T('例如：期末報告要先交大綱','e.g. Submit an outline before the final report')}">${esc(f.nt)}</textarea></div>
+ <button class="btn" style="width:100%" data-a="rqgo">${T('確認內容','Review')}</button><div class="note">${T('學生只能看，不能改。已登錄的分數不會消失，會照新的配分重算','Students can view but not edit. Recorded scores stay and are re-weighted')}</div></div>`};
+const TA_={
+ treqs(){S.stack.push('treqs');K=0;render()},treqf(v){open(v)},
+ rqadd(v){rd();const f=S.rq;if(f.it.length>=8)return toast(T('最多 8 個項目','8 items at most'));const e=f.it.find(x=>!x.n&&!x.w);if(e&&v)e.n=v;else f.it.push({n:v,w:''});K=1;render()},
+ rqdel(v){rd();S.rq.it.splice(+v,1);if(!S.rq.it.length)S.rq.it.push({n:'',w:''});K=1;render()},
+ rqcp(v){rd();const f=S.rq,old=f.it;f.it=OC.gradeItems(v).map(x=>{const o=old.find(y=>y.n==x[0]);return Object.assign({n:x[0],w:x[1]},o&&o.s!=null?{s:o.s}:{})});K=1;render();toast(T('已帶入，可以再修改','Copied. You can still edit'))},
+ rqai(v){rd();S.rq.ai=S.rq.ai==v?'':v;K=1;render()},
+ rqgo(){rd();const f=S.rq;f.it=f.it.filter(x=>x.n||x.w!=='');const stop=t=>{if(!f.it.length)f.it.push({n:'',w:''});K=1;render();toast(t)};
+  if(!f.it.length)return stop(T('請至少輸入一個項目','Add at least one item'));if(f.it.some(x=>!x.n))return stop(T('有項目還沒填名稱','Every item needs a name'));
+  if(f.it.some(x=>!(+x.w>0)))return stop(T('每個項目的百分比都要大於 0','Every weight must be above 0'));if(new Set(f.it.map(x=>x.n)).size<f.it.length)return stop(T('有兩個項目名稱一樣','Two items share a name'));
+  if(r1(sum(f))!=100)return stop(T('合計是 '+r1(sum(f))+'%，要剛好 100%','Total is '+r1(sum(f))+'%. It must be 100%'));
+  try{if([f.ab,f.lt,f.nt,...f.it.map(x=>x.n)].some(t=>t&&badWord(t)))return stop(T('內容含有不當用詞','Contains inappropriate words'))}catch(e){}
+  const old=OC.gradeItems(f.cid),sl=OC.gradeSlots(f.cid),R=OC.roster(f.cid),gone=old.filter((x,i)=>!f.it.some(y=>y.s===sl[i])),lost=gone.filter(x=>{const i=old.indexOf(x);return R.some(u=>OC.gradeOf(f.cid,u.id)[i]!=null)});
+  sheet(`<div class="shh"><b>${T('確認課堂要求','Confirm requirements')}</b></div><div style="padding:0 6px"><div class="card" style="padding:4px 14px">${f.it.map(x=>`<div class="item" style="padding:9px 0"><span class="sp">${esc(iN(x.n))}</span><b>${+x.w}%</b></div>`).join('')}</div>${lost.length?`<div class="card" style="background:#fff6e5;font-size:13.5px;line-height:1.7">${T('「'+lost.map(x=>esc(x[0])).join('、')+'」已經登錄過分數，移除後不會算進成績。',lost.map(x=>esc(iN(x[0]))).join(', ')+' already has scores. Once removed, they no longer count.')}</div>`:''}<div class="mut" style="font-size:12.5px;line-height:1.7;margin:4px 2px 10px">${T('送出後會通知 '+R.length+' 位修課學生','This notifies '+R.length+' students')}</div><button class="btn" style="width:100%" data-a="rqok">${T('送出並通知學生','Save and notify')}</button><button class="btn o" style="width:100%;margin-top:8px" data-a="shclose">${T('再改一下','Keep editing')}</button></div>`)},
+ rqok(){const f=S.rq;if(!f)return;const d=OC.db(),o=OC.reqOf(f.cid),was=OC.gradeItems(f.cid),used=new Set([...OC.gradeBase(f.cid).map((x,i)=>i),...(o?o.it.map(x=>x.s):[]),...((o&&o.h)||[]).flatMap(h=>h.it.map(x=>x[2])).filter(x=>x!=null)]);let nx=Math.max(-1,...used)+1;
+  const it=f.it.map(x=>({n:x.n,w:+x.w,s:x.s!=null?x.s:nx++}));
+  d.req=d.req||{};d.req[f.cid]={it,ab:f.ab,lt:f.lt,ai:f.ai,nt:f.nt,sem:SEMN,nw:OC.reqNone(OC.cname(f.cid))?1:0,by:S.uid,tm:OC.stamp(),v:((o&&o.v)||0)+1,h:[...((o&&o.h)||[]),{tm:o?o.tm:'',it:was.map((x,i)=>[x[0],x[1],OC.gradeSlots(f.cid)[i]])}].slice(-6)};
+  OC.save();OC.emit('req',{cid:f.cid});OC.log(OC.tname(S.uid),'更新課堂要求',OC.cname(f.cid)+'：'+it.map(x=>x.n+' '+x.w+'%').join('、'));closeSheet();S.rq=null;S.stack.pop();K=0;render();toast(T('已送出，學生會收到通知','Saved. Students have been notified'))}
+};
+Object.assign(TACT,TA_);
+/* 課程頁：總覽一張卡、成績頁一個按鈕 */
+const reqCard=(c,t)=>{const r=OC.reqOf(c.id),L=OC.gradeItems(c.id),no=OC.reqNone(c.n),rl=r?[[T('出席','Attendance'),r.ab],[T('遲交','Late work'),r.lt],[T('AI 工具','AI tools'),r.ai&&T(r.ai,(AIO.find(x=>x[0]==r.ai)||[])[1])],[T('其他','Other'),r.nt]].filter(x=>x[1]):[];
+ return `<div class="card"><div class="row" style="margin:0 0 8px"><b class="sp">${T('課堂要求','Requirements')}</b>${no?tab(T('還沒輸入','Not entered'),'y'):r?`<span class="mut" style="font-size:12px">${T('更新於 ','Updated ')+esc(r.tm)}</span>`:''}</div>${no?`<div class="mut" style="font-size:13.5px;line-height:1.7">${t?T('輸入配分後，學生才看得到成績怎麼算，助理也才能幫他們排期末準備順序。','Once you enter the weights, students can see how grades work and get a study order.'):T('老師還沒輸入這門課的配分，先不幫你估算成績。','Your instructor hasn’t entered the weights, so no estimate yet.')}</div>`:`<div class="rqbar">${L.map((x,i)=>`<i style="flex:${x[1]};background:${COL[i%COL.length]}"></i>`).join('')}</div><div class="rqlg">${L.map((x,i)=>`<span><i style="background:${COL[i%COL.length]}"></i>${esc(iN(x[0]))} <b>${x[1]}%</b></span>`).join('')}</div>`}${rl.length?UI.kv(rl.map(x=>[x[0],esc(x[1])])):''}${t?`<button class="btn${no?'':' o'}" style="width:100%;margin-top:12px" data-a="treqf" data-v="${c.id}">${no?T('輸入配分','Enter weights'):T('修改','Edit')}</button>`:''}</div>`};
+const COL=['#4c9bf5','#38c08e','#a46be0','#f0a020','#e86f8f','#2cc4a8','#7d8aa5','#d9743a'];
+{const TC=TCHX.TCT,o1=TC.ov,o2=TC.gr;TC.ov=c=>{const h=o1(c),i=h.lastIndexOf(UI.sec('最新公告'));return i<0?h+reqCard(c,1):h.slice(0,i)+reqCard(c,1)+h.slice(i)};TC.gr=c=>OC.reqNone(c.n)?reqCard(c,1):o2(c).replace('<div class="note">',`<button class="btn o" style="width:100%;margin-top:8px" data-a="treqf" data-v="${c.id}">${T('修改配分','Edit weights')}</button><div class="note">`)}
+{const o=SC.tgb;SC.tgb=function(){const c=OC.course(S.tgc);return c&&OC.reqNone(c.n)?hero('成績登錄',c.n,1)+`<div class="pad">${reqCard(c,1)}</div>`:o.apply(this,arguments)}}
+
+/* ======================= 學生端：計算 ======================= */
+const L_=()=>window.LMX;
+function calc(n,g){const I=L_().LGR(n);if(!I.length)return {n,none:1};const D=I.filter(x=>x[2]!=null),U=I.filter(x=>x[2]==null),w=D.reduce((a,x)=>a+x[1],0),got=D.reduce((a,x)=>a+x[1]*x[2],0)/100,rem=100-w,avg=w?got/w*100:null,h=L_().LATT(n).h;
+ const E=L_().EX.filter(e=>e.c==n).sort((a,z)=>a.dd-z.dd),big=U.slice().sort((a,z)=>z[1]-a[1])[0],ex=big&&(E.find(e=>String(e.w).includes(big[0])||e.k==big[0])||null);
+ const need=rem>0?(g-got)/rem*100:null,k=rem<=0?'end':need>100?'x':need<=0?'ok0':avg==null?'ok':need>avg+3?'hi':'ok';
+ return {n,I,D,U,w,got:r1(got),rem,avg,need,k,h,ex,big,max:r1(got+rem)}}
+const up=x=>Math.ceil(x-1e-9);
+const goal=()=>S.rqT||80;
+const LMNs=()=>L_().LMN.filter((x,i,a)=>a.indexOf(x)==i);
+function rankAll(g){const o={hi:0,x:1,ok:2,ok0:3,end:4};return LMNs().map(n=>calc(n,g)).filter(x=>!x.none).sort((a,z)=>o[a.k]-o[z.k]||(a.k=='hi'?(z.need-z.avg)-(a.need-a.avg):(z.need||0)-(a.need||0))||((a.ex||{dd:99}).dd-(z.ex||{dd:99}).dd))}
+/* 一句話說明：剩下的要考幾分 */
+const uN=x=>x.U.length==1?iN(x.U[0][0]):T(x.U.length+' 個還沒評分的項目','the '+x.U.length+' ungraded items');
+function say(x,g){if(x.k=='end')return T(`全部項目都評分了，目前是 ${r1(x.got)} 分。`,`Everything is graded. You have ${r1(x.got)}.`);
+ if(x.k=='x')return T(`${g} 分已經達不到了，剩下的全部滿分最高 ${x.max} 分。可以改看低一點的目標。`,`${g} is out of reach. The most you can get is ${x.max}. Try a lower goal.`);
+ if(x.k=='ok0')return T(`已經到 ${g} 分了，剩下的正常準備就好。`,`You’ve already reached ${g}. Just keep going.`);
+ const h=g==PASS?'要及格（60 分）':'想拿 '+g+' 分',l=x.need<x.avg-15?'就夠了':'';return x.U.length==1?T(`${h}，${uN(x)}拿到 ${up(x.need)} 分${l||'才夠'}。`,`For ${g}, you need ${up(x.need)} on ${uN(x)}.`):T(`${h}，${uN(x)}平均要 ${up(x.need)} 分${l}。`,`For ${g}, ${uN(x)} must average ${up(x.need)}.`)}
+const cmp=x=>x.k=='hi'?T(`比你目前的平均 ${r1(x.avg)} 高 ${r1(up(x.need)-x.avg)} 分`,`${r1(up(x.need)-x.avg)} above your current average of ${r1(x.avg)}`):'';
+const dT=e=>e?(e.dd<=0?T('今天','Today'):T(e.d+'・剩 '+e.dd+' 天',e.d.split('（')[0]+' · '+e.dd+' days left')):'';
+const TG=[60,70,80,90],tgs=()=>`<div class="tchs">${TG.map(t=>`<button type="button" class="chip ${goal()==t?'sel':''}" data-a="rqt" data-v="${t}">${t==60?T('及格 60','Pass 60'):T(t+' 分',''+t)}</button>`).join('')}</div>`;
+const NOTE=()=>T('這是照老師輸入的配分估算，正式成績以老師公布的為準。只在你的手機上計算，不會傳給 AI 或同學','Estimated from your instructor’s weights; official grades may differ. Calculated on your phone only, never sent to AI or classmates');
+/* 課程頁 */
+{const B=L_().LTB,o1=B.ov,o2=B.gr;
+ const cid=n=>OC.courseByName(n)||{id:'',n};
+ B.ov=n=>{const h=o1(n),i=h.lastIndexOf('<div class="lmq2">');return (i<0?h:h.slice(0,i)+reqCard(cid(n),0)+h.slice(i))};
+ B.gr=n=>{if(OC.reqNone(n))return reqCard(cid(n),0);const x=calc(n,goal());return o2(n).replace('<div class="note">',`<div class="card"><b>${T('我還要考幾分','What do I still need?')}</b><div class="mut" style="font-size:12.5px;margin:3px 0 10px">${T('這門課想拿幾分','My goal for this course')}</div>${tgs()}<div style="font-size:15px;line-height:1.75;margin-top:12px">${say(x,goal())}</div>${x.k=='hi'?`<div class="mut" style="font-size:13px;margin-top:2px">${cmp(x)}</div>`:''}<button class="btn o" style="width:100%;margin-top:12px" data-a="go" data-v="prep">${T('看全部課程的準備順序','See the study order for all courses')}</button></div><div class="note">`)}}
+/* 準備順序頁 */
+const PH=()=>{let w=15;try{w=calWeek()}catch(e){}return w<=9?T('期中準備順序','Midterm study order'):T('期末準備順序','Finals study order')};
+SC.prep=function(){try{L_().lmInit()}catch(e){}const g=goal(),A=rankAll(g),hi=A.filter(x=>x.k=='hi'),X_=A.filter(x=>x.k=='x'),ok=A.filter(x=>x.k=='ok'||x.k=='ok0'),none=LMNs().filter(n=>OC.reqNone(n));
+ const c=(x,i)=>{const hw=L_().LHW(x.n).filter(h=>!h.sub&&h.dl>=0).length;return `<div class="card"><div class="row" style="margin:0 0 8px;align-items:center">${i!=null?`<i class="rqno">${i+1}</i>`:''}<b class="sp lmt1" style="font-size:16px">${esc(cN(x.n))}</b>${x.ex?`<span class="mut" style="font-size:12.5px;flex:none">${dT(x.ex)}</span>`:''}</div><div style="font-size:14.5px;line-height:1.7">${say(x,g)}</div>${x.k=='hi'?`<div class="mut" style="font-size:13px;line-height:1.6">${cmp(x)}</div>`:''}<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">${tab(T('已拿 '+x.got+' 分','Earned '+x.got),'b')}${tab(T('還有 '+x.rem+'% 沒評分',x.rem+'% ungraded'),'p')}${hw?tab(T(hw+' 份作業沒交',hw+' to submit'),'y'):''}${x.h>=6?tab(T('缺課 '+x.h+' / 12 小時','Absent '+x.h+' / 12 hrs'),'r'):''}</div><div style="display:flex;gap:8px;margin-top:11px"><button class="btn o" style="flex:1;padding:9px 0" data-a="rqgoc" data-v="qz|${esc(x.n)}">${T('看考試範圍','Exam scope')}</button><button class="btn o" style="flex:1;padding:9px 0" data-a="rqgoc" data-v="mt|${esc(x.n)}">${T('打開教材','Materials')}</button></div></div>`};
+ const row=x=>`<button class="item lmrow" data-a="rqgoc" data-v="gr|${esc(x.n)}" style="padding:10px 0"><div class="sp" style="min-width:0"><div class="b lmt1">${esc(cN(x.n))}</div><div class="mut" style="font-size:12.5px;line-height:1.55">${say(x,g)}</div></div>${ic('chev',15)}</button>`;
+ return hero(PH(),T('照每門課的配分和你目前的成績排','Based on course weights and your current grades'),1)+`<div class="pad"><div class="card"><b>${T('每科想拿幾分','My goal for every course')}</b><div style="margin-top:9px">${tgs()}</div></div>
+ ${hi.length?UI.sec(T('先準備這幾科','Start with these'))+hi.map(c).join(''):`<div class="card" style="text-align:center;padding:22px 14px"><b>${T('照目前的步調就可以','You’re on track')}</b><div class="mut" style="margin-top:6px;line-height:1.7">${T('沒有哪一科需要特別拉高分數','No course needs a big jump')}</div></div>`}
+ ${X_.length?UI.sec(T('這個目標達不到','Out of reach'))+`<div class="card" style="padding:2px 14px">${X_.map(row).join('')}</div>`:''}
+ ${ok.length?UI.sec(T('維持目前的步調','Keep your pace'))+`<div class="card" style="padding:2px 14px">${ok.map(row).join('')}</div>`:''}
+ ${none.length?`<div class="card mut" style="font-size:13.5px;line-height:1.7">${T('老師還沒輸入配分，先不估算：','No weights entered yet: ')}${none.map(n=>esc(cN(n))).join(T('、',', '))}</div>`:''}<div class="note">${NOTE()}</div></div>`};
+/* 考試分頁最上面放入口 */
+{const o=SC.lms;SC.lms=function(){const h=o.apply(this,arguments);if(S.lmtab!='exam')return h;const hi=rankAll(goal()).filter(x=>x.k=='hi');return h.replace('<div class="lmpg">',`<div class="lmpg"><button class="card row" style="width:100%;text-align:left" data-a="go" data-v="prep"><div class="ico">${ic('stat',19)}</div><span class="sp" style="min-width:0"><b>${PH()}</b><div class="mut lmt1" style="font-size:12.5px">${hi.length?T('先準備：','Start with: ')+hi.slice(0,2).map(x=>esc(cN(x.n))).join(T('、',', ')):T('照目前的步調就可以','You’re on track')}</div></span>${ic('chev',15)}</button>`)}}
+const _act=act;act=function(a,v){if(a=='rqt'){S.rqT=+v;K=1;render();return}if(a=='rqgoc'){const i=v.indexOf('|'),t=v.slice(0,i);const r=_act.call(this,'lmgo',v.slice(i+1));S.lmtt=t;K=0;render();return r}return _act.apply(this,arguments)};
+
+/* ======================= 助理 ======================= */
+const pad=h=>`<div class="pad">${h}</div>`,ln=(t,s,r)=>`<div class="item" style="padding:8px 0"><div class="sp" style="min-width:0"><div style="font-size:14.5px"><b>${t}</b></div>${s?`<div class="mut" style="font-size:12.5px;line-height:1.6">${s}</div>`:''}</div>${r||''}</div>`,cd=h=>`<div class="card" style="padding:6px 14px">${h}</div>`;
+const NT=()=>`<div class="note" style="text-align:left">照老師輸入的配分估算，正式成績以老師公布的為準。成績不會傳給 AI</div>`;
+const tgt=q=>{const m=q.match(/(\d{2,3})\s*分/)||q.match(/(?:拿|考|到|上)\s*(\d{2})(?!\d)/);if(m&&+m[1]>=50&&+m[1]<=100)return +m[1];return /過|及格|不被當|pass/i.test(q)?PASS:goal()};
+window.OCREQ={calc,rankAll,brief(){const x=rankAll(goal()).filter(y=>y.k=='hi'&&y.ex&&y.ex.dd<=14)[0];return x?`${esc(x.n)}：想拿 ${goal()} 分，${uN(x)}要拿到 ${up(x.need)} 分 <button class="chip" style="padding:2px 10px;font-size:12px;margin-left:2px" data-a="go" data-v="prep">看順序</button>`:''}};
+const noW=n=>[`「${esc(n)}」的老師還沒輸入配分，我先不幫你估算，避免算錯。`,pad(b('ask','期末先準備哪一科','看其他課的準備順序',1))];
+const crsOf=q=>{const L=LMNs(),b=n=>n.replace(/[（(].*$/,'');let h=L.find(n=>q.includes(n))||L.find(n=>q.includes(b(n)));if(h)return h;
+ /* 只講前半段也認得（西洋文學、進階秘書），但要只對到一門課才算 */
+ for(let k=5;k>=2;k--){const m=L.filter(n=>b(n).length>k&&(q.includes(b(n).slice(0,k))||k>=4&&q.includes(b(n).slice(-k))));if(m.length==1)return m[0];if(m.length>1)return null}return null};
+QA.add('s',[
+['S90','課程配分與課堂要求','怎麼算分*11 算分*9 配分*11 占幾*10 佔幾*10 幾趴*10 百分之幾*10 評分方式*11 評分標準*10 課堂要求*12 成績比例*11 占比*10 佔比*10 權重*10 成績怎麼算*12',(q,c)=>{c=c||crsOf(q);if(!c)return ['每門課的配分是老師輸入的：',pad(cd(LMNs().map(n=>ln(esc(n),OC.reqNone(n)?'老師還沒輸入':L_().LGR(n).map(x=>esc(x[0])+' '+x[1]+'%').join('、'))).join('')))];
+  if(OC.reqNone(c))return noW(c);const I=L_().LGR(c),M=[[/出席|點名|出缺/,/出席|參與/],[/報告|簡報/,/報告|簡報|分享|成果/],[/期中/,/期中/],[/期末/,/期末/],[/小考|平時考/,/小考/],[/作業|習作/,/作業|習作|心得/]].find(m=>m[0].test(q)),H=M?I.filter(x=>M[1].test(x[0])):[],r=OC.reqByName(c);
+  return [H.length?`${esc(c)}和這個有關的是「${H.map(x=>esc(x[0])).join('、')}」，占 ${H.reduce((a,x)=>a+x[1],0)}%。完整配分：`:`${esc(c)}的成績這樣算：`,pad(cd(I.map(x=>ln(esc(x[0]),x[2]==null?'還沒評分':'你拿到 '+x[2]+' 分','<b>'+x[1]+'%</b>')).join(''))+(r&&(r.ab||r.lt||r.ai||r.nt)?`<div class="card" style="font-size:13.5px;line-height:1.8">${[['出席',r.ab],['遲交',r.lt],['AI 工具',r.ai],['其他',r.nt]].filter(x=>x[1]).map(x=>x[0]+'：'+esc(x[1])).join('<br>')}</div>`:'')+b('ask',c+'要考幾分才會過','我還要考幾分')+b('rqgoc','gr|'+c,'打開成績頁',1))]},{x:/身障|補考|班平均/}],
+['S91','還要考幾分','要考幾分*13 考幾分*11 幾分才會過*13 幾分才會*12 幾分才能*12 幾分才夠*12 還要幾分*11 才會過*10 會不會過*10 會過嗎*10 過得了*10 分才拿得到*10 期末要多少*10 想拿*8 怎麼拿到*8',(q,c)=>{c=c||crsOf(q);const g=tgt(q);if(c){if(OC.reqNone(c))return noW(c);const x=calc(c,g);S.rqT=TG.includes(g)?g:S.rqT;const y=g==60&&(x.k=='ok0'||x.k=='ok'&&x.need<50)?calc(c,80):null;return [`${esc(c)}：${say(x,g)}${x.k=='hi'?'<br>'+cmp(x)+'，建議早點開始準備。':''}${y&&y.need>0&&y.need<=100?'<br><br>'+say(y,80):''}`,pad(cd(x.I.map(z=>ln(esc(z[0]),'占 '+z[1]+'%',z[2]==null?'<span class="mut">還沒評分</span>':'<b>'+z[2]+'</b>')).join(''))+NT()+b('rqgoc','gr|'+c,'換個目標算算看')+(x.ex?b('rqgoc','qz|'+c,'看考試範圍',1):''))]}
+  const A=rankAll(g).filter(x=>x.k!='end'),N=A.filter(x=>x.k!='ok0');if(!N.length)return [`照老師的配分算，你每一科都已經超過 ${g} 分了，剩下的正常準備就好。想拿更高分的話，可以看 80 或 90 分要怎麼準備。`,pad(NT()+b('ask','想拿 80 分要考幾分','想拿 80 分')+b('ask','想拿 90 分要考幾分','想拿 90 分',1))];
+  return [`每科都想拿 ${g} 分的話，剩下的要考：`,pad(cd(N.slice(0,6).map(x=>ln(esc(x.n),x.k=='x'?'最高 '+x.max+' 分':uN(x)+(x.ex?'・'+esc(x.ex.d):''),`<b style="color:${x.k=='hi'?'#d98200':x.k=='x'?'#e0484f':'inherit'}">${x.k=='x'?'達不到':up(x.need)+' 分'}</b>`)).join(''))+NT()+b('go','prep','看準備順序'))]},{x:/休學|二一|英檢|多益|班平均/}],
+['S92','期中期末準備順序','先準備*12 先讀*11 先念*11 準備順序*13 複習順序*12 讀書計畫*11 怎麼分配時間*11 哪科最危險*13 哪一科最危險*13 最危險*11 哪科危險*12 哪一科最該*11 期末怎麼準備*12 期中怎麼準備*12 怎麼準備期末*12 怎麼準備期中*12 要加強*9',q=>{const g=tgt(q)==PASS?80:tgt(q),A=rankAll(g),H=A.filter(x=>x.k=='hi').slice(0,3),r=L_().LATT;const risk=A.filter(x=>x.h>=6);
+  return [H.length?`我照每門課的配分和你目前的成績算過，每科想拿 ${g} 分的話，先準備${H.length>1?'這幾科':'這一科'}：`:`照目前的步調，每一科都到得了 ${g} 分。可以先準備最早考的：`,pad(cd((H.length?H:A.filter(x=>x.ex).sort((a,z)=>a.ex.dd-z.ex.dd).slice(0,3)).map((x,i)=>ln((i+1)+'. '+esc(x.n),`${say(x,g)}${x.k=='hi'?'<br>'+cmp(x):''}${x.ex?'<br>'+esc(x.ex.d)+' '+esc(x.ex.k)+'，範圍：'+esc(x.ex.sc):''}`)).join(''))+(risk.length?`<div class="card" style="background:#fff6e5;font-size:13.5px;line-height:1.7">${risk.map(x=>`「${esc(x.n)}」已經缺課 ${x.h} / 12 小時`).join('；')}。扣考的話，這科學期成績以零分計，先別再缺課。</div>`:'')+NT()+b('go','prep','看全部課程的準備順序')+b('ask','想拿 90 分要考幾分','想拿 90 分呢？',1))]},{x:/怎麼準備面試|停車/}],
+]);
+QA.add('t',[['T44','課堂要求與配分','配分*12 權重*12 課堂要求*12 評分方式*11 成績比例*11 占幾*9 佔幾*9 幾趴*9 怎麼算分*11 評分比例*11',q=>{const c=mine().find(x=>q.includes(x.n)||q.includes(x.n.replace(/[（(].*$/,'')));const L=c&&mine().filter(x=>x.n.replace(/[（(].*$/,'')==c.n.replace(/[（(].*$/,'')).length==1?[c]:mine();return ['配分由老師自己輸入，合計要剛好 100%。送出後學生會收到通知，準備順序也會跟著重算。',pad(cd(L.map(x=>ln(esc(x.n),OC.reqNone(x.n)?'還沒輸入':OC.gradeItems(x.id).map(y=>esc(y[0])+' '+y[1]+'%').join('、'))).join(''))+L.map((x,i)=>b('treqf',x.id,(OC.reqNone(x.n)?'輸入':'修改')+esc(x.n),i>0)).join(''))]}]]);
+QA.ctx.push('S90','S91');
 })();
 
 </script><script>setTimeout(function(){var c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||""))return;["5d8f4a742c.webp", "a7c222828d.webp", "acb48a5e95.webp", "a36bc5f5ae.webp", "b68bc5b277.jpg", "87e0f5753f.webp", "2652843c14.webp", "a927ff6e71.webp", "814f7624bc.webp"].forEach(function(n){var i=new Image();i.decoding="async";i.fetchPriority="low";i.src="assets/"+n})},4000)</script></body></html>
