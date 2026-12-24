@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1048",t:"2026/12/24 21:35"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
+<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1049",t:"2026/12/25 03:29"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* 手機上看電腦畫面：index.html?pc=1440x900。用瀏覽器原生的縮放（頁面寬度設成電腦寬度），圖層以縮小後的大小畫，記憶體才夠；不要用 iframe 加 transform，iPhone 會當掉 */
 (function(){var m=/[?&]pc=(\d{3,4})x(\d{3,4})/.exec(location.search);if(!m)return;var W=+m[1],H=+m[2],d=document.documentElement,mt=document.querySelector('meta[name=viewport]');window.OCPC={w:W,h:H};d.classList.add('pcv');
@@ -3578,12 +3578,12 @@ case 'nread':{const n=S.notif.find(x=>x.id==v);n.u=0;if(+v==99){render();emgShow
  case 'dkp':{S.keep=S.keep||[{t:'英語演講稿大綱',b:'開場：自我介紹 30 秒\n主題：校園數位化\n結尾：Q&A'},{t:'專題需求清單',b:'1. 課表整合\n2. 緊急通報\n3. 校園地圖'}];sheet(`<div style="font-size:18px;font-weight:800;margin-bottom:4px">筆記 Keep</div><div class="mut" style="margin-bottom:10px">選一則筆記傳送，或新增一則</div><div class="card" style="margin:0">${S.keep.map((x,i)=>`<button class="item" data-a="dkps" data-v="${i}"><div class="sp" style="text-align:left"><b>${esc(x.t)}</b><div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px">${esc(x.b.replace(/\n/g,' '))}</div></div>${ic('send',16)}</button>`).join('')}</div><div class="sec" style="margin-top:12px">新增筆記</div><input id="kpt" class="field" maxlength="30" placeholder="標題"><textarea id="kpb" class="field" rows="3" maxlength="300" placeholder="內容"></textarea><button class="btn" style="width:100%" data-a="dkpn">存到 Keep 並傳送</button>`);return}
  case 'dkps':{const x=(S.keep||[])[+v];if(!x)return;closeSheet();sendAtt({k:'note',t:x.t,b:x.b});return}
  case 'dkpn':{const t=($('#kpt')||{}).value.trim(),b=($('#kpb')||{}).value.trim();if(!t||!b)return toast('請填寫標題與內容');(S.keep=S.keep||[]).unshift({t,b});closeSheet();sendAtt({k:'note',t,b});return}
- case 'dstk':{S.dss=null;S.dp=S.dp=='stk'?0:'stk';if(S.dp&&document.activeElement&&document.activeElement.blur)document.activeElement.blur();K=1;break}
+ case 'dstk':{const _d=$('#di');if(_d)S._dv=_d.value;S.dss=null;S.dp=S.dp=='stk'?0:'stk';if(S.dp&&document.activeElement&&document.activeElement.blur)document.activeElement.blur();K=1;break}
  case 'stkt':S.stkt=v;K=1;break;
  case 'stk':{const i=+v;if(S.dss===i){S.dss=null;const o=$('#stkpv');if(o)o.remove();act('stkgo',String(i));return}S.dss=i;document.querySelectorAll('.stg button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===i));let o=$('#stkpv');const pn=$('.kbp'),bar=$('.in');if(!o&&pn&&bar){o=document.createElement('div');o.id='stkpv';document.body.appendChild(o)}if(o&&bar){o.style.bottom=(window.innerHeight-bar.getBoundingClientRect().top)+'px';o.innerHTML='<button class="pv" data-a="stk" data-v="'+i+'" aria-label="'+STK[i].n+'"><img src="'+STK[i].u+'" alt=""></button><button class="x" data-a="stkx" aria-label="取消"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'}return}
 case 'stkx':{S.dss=null;const o=$('#stkpv');if(o)o.remove();document.querySelectorAll('.stg button.sel').forEach(b=>b.classList.remove('sel'));return}
 case 'stkgo':{const i=+v,n=S.cur;S.stkr=[i].concat((S.stkr||[]).filter(x=>x!=i)).slice(0,8);(S.dm[n]=S.dm[n]||[]).push(['我','',{k:'stk',i}]);touch(n);render();const c=$('#cm');if(c)c.scrollTop=c.scrollHeight;if(n=='keep')return;setTimeout(()=>{const pf=bs(n).endsWith('老師');(S.dm[n]=S.dm[n]||[]).push(pf||Math.random()<.4?[rp(bs(n)),pf?'收到囉！':'哈哈好喔！']:[rp(bs(n)),'',{k:'stk',i:[0,1,2,3,4,5,6,7][Math.floor(Math.random()*8)]}]);touch(n);if(cur()=='dm'&&S.cur==n){render();const c2=$('#cm');if(c2)c2.scrollTop=c2.scrollHeight}},900);return}
- case 'dphoto':{S.dpsel=[];S.dp=S.dp=='photo'?0:'photo';if(S.dp&&document.activeElement&&document.activeElement.blur)document.activeElement.blur();K=1;break}
+ case 'dphoto':{const _d=$('#di');if(_d)S._dv=_d.value;S.dpsel=[];S.dp=S.dp=='photo'?0:'photo';if(S.dp&&document.activeElement&&document.activeElement.blur)document.activeElement.blur();K=1;break}
  case 'dgal':{gToggle(+v);return}
 case 'dclose':{const i=$('#di');if(i&&document.activeElement===i)i.blur();if(S.dp){S.dp=0;S.dss=null;K=1;break}return}
 case 'photoperm':{PHOTO.request().then(()=>render());return}
@@ -3994,7 +3994,7 @@ render();
  const H=new WeakMap();let cur=null;
  const pick=t=>{if(!t.closest||t.closest(SKIP))return null;const el=t.closest('button,a,[data-a],label.tg');if(!el||el.disabled||!document.querySelector('.phone').contains(el))return null;return el};
  const kind=el=>{const r=el.getBoundingClientRect(),cs=getComputedStyle(el),tr=cs.backgroundColor=='rgba(0, 0, 0, 0)'||cs.backgroundColor=='transparent';
-  if(tr&&(el.classList.contains('item')||(r.width>240&&r.height<90&&!el.classList.contains('card'))))return['tint'];
+  if(el.matches('.dkml :is(.item,.cmain)')||tr&&(el.classList.contains('item')||(r.width>240&&r.height<90&&!el.classList.contains('card'))))return['tint'];/* 電腦版左邊列表的每一列只變色、不縮放，點了才不會晃 */
   if(r.width>200||r.height>90)return['scale',.992];return['scale',.94]};
  const down=(el,e)=>{const k=kind(el),t0=performance.now(),o=H.get(el);if(o&&o.a)o.a.cancel();let a;
   if(k[0]=='tint')a=window.prHL?prHL.down(el):el.animate([{backgroundColor:'rgba(120,130,150,0)'},{backgroundColor:'rgba(120,130,150,.12)'}],{duration:90,easing:'ease-out',fill:'forwards'});
@@ -4122,10 +4122,12 @@ const mCopy=t=>{const ok=()=>toast('已拷貝'),fb=()=>{const a=document.createE
  document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('[data-a=mcpsel]'))e.preventDefault()},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#cm .bub[data-i]'))e.preventDefault()},true)})();
 const KB=(function(){const R=document.documentElement,KB_FALLBACK=338,isIn=a=>!!a&&(a.id=='di'||a.id=='ci'),bar=()=>document.querySelector('.chat>.in');let cur=0,h0=innerHeight,real=0;
- function measure(){const v=window.visualViewport;if(v){const k=Math.round(innerHeight-v.height);if(k>120){real=k;return k}}if(innerHeight<h0-120)return 0;return real||KB_FALLBACK}
+ /* 電腦有實體鍵盤，輸入列不動（V1049）：電腦版排版，或是用滑鼠操作的電腦開著手機寬度的視窗，都不用預估的鍵盤高度；平板真的叫出螢幕鍵盤時才照實際高度讓位 */
+ const dk=()=>!!(window.DK&&DK.on),pc=()=>dk()||!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches),need=()=>pc()?measure():real||KB_FALLBACK;
+ function measure(){const v=window.visualViewport;if(pc()){const k=v&&!window.OCPC?Math.round(innerHeight-v.height*(v.scale||1)):0;return k>120?k:0}if(v){const k=Math.round(innerHeight-v.height);if(k>120){real=k;return k}}if(innerHeight<h0-120)return 0;return real||KB_FALLBACK}
  function settle(){const c=document.getElementById('cm'),l=c&&c.lastElementChild;if(c&&l){const tg=Math.max(0,c.scrollHeight-c.clientHeight);if(Math.abs(c.scrollTop-tg)>2)c.scrollTop=tg}}
  function apply(k){if(k===cur)return;R.classList.toggle('kbon',k>0);const b=bar(),t0=b?b.getBoundingClientRect().top:0;if(window._hwMid){const f=window._hwMid;window._hwMid=null;f(false)}R.style.setProperty('--kbo',k+'px');cur=k;settle();if(!b)return;const d=t0-b.getBoundingClientRect().top;if(Math.abs(d)>2&&b.animate){const f='translateY('+d+'px)';b.style.transform=f;b.classList.add('kbm');const a=b.animate([{transform:f},{transform:'none'}],{duration:350,easing:'cubic-bezier(.32,.72,0,1)'});const done=()=>{b.style.transform='';setTimeout(()=>b.classList.remove('kbm'),30)};a.onfinish=done;a.oncancel=done}}
- const open=()=>{if(isIn(document.activeElement))apply(measure())},close=()=>{if(!isIn(document.activeElement)&&1)apply(0)},hold=()=>{R.style.setProperty('--kbh',(real||KB_FALLBACK)+10+'px');apply(0)},sync=()=>{if(!isIn(document.activeElement)&&1)apply(0)},unpan=()=>{const v=window.visualViewport;if(isIn(document.activeElement)&&((v&&v.offsetTop>0)||window.scrollY>0))window.scrollTo(0,0)};
+ const open=()=>{if(isIn(document.activeElement))apply(measure())},close=()=>{if(!isIn(document.activeElement)&&1)apply(0)},hold=()=>{if(!dk())R.style.setProperty('--kbh',(real||KB_FALLBACK)+10+'px');apply(0)},sync=()=>{if(!isIn(document.activeElement)&&1)apply(0)},unpan=()=>{const v=window.visualViewport;if(isIn(document.activeElement)&&((v&&v.offsetTop>0)||window.scrollY>0))window.scrollTo(0,0)};
  document.addEventListener('focusin',e=>{if(isIn(e.target)){open();[150,400,800,1300].forEach(t=>setTimeout(()=>{open();settle()},t))}});
  document.addEventListener('focusout',e=>{if(isIn(e.target))setTimeout(close,30)});
  if(window.visualViewport){visualViewport.addEventListener('resize',()=>{open();close();unpan()});visualViewport.addEventListener('scroll',unpan)}
@@ -4134,10 +4136,10 @@ const KB=(function(){const R=document.documentElement,KB_FALLBACK=338,isIn=a=>!!
  document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('[data-a=dplus],[data-a=dmention]');if(b&&isIn(document.activeElement))e.preventDefault()},true);
  /* 點輸入框：放開手指時先把版面縮好再叫出鍵盤，輸入列不會被手機推開 */
  let sx=0,sy=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true,capture:true});
- document.addEventListener('touchend',e=>{const t=e.target,c=e.changedTouches[0];if(!t||t.id!='di'||document.activeElement===t||!c||Math.abs(c.clientX-sx)>8||Math.abs(c.clientY-sy)>8)return;e.preventDefault();if(typeof S!='undefined'&&S.dp){window._kbsw=1;S._dv=t.value;S.dp=0;const m=document.querySelector('.pm');if(m)m.remove();R.style.setProperty('--kbo',(real||KB_FALLBACK)+'px');cur=real||KB_FALLBACK;R.classList.add('kbon');render();const n=document.getElementById('di');if(n){const l=n.value.length;try{n.focus({preventScroll:true})}catch(x){n.focus()}try{n.setSelectionRange(l,l)}catch(x){}}setTimeout(()=>{window._kbsw=0},50);return}apply(real||KB_FALLBACK);try{t.focus({preventScroll:true})}catch(x){t.focus()}},{passive:false,capture:true});
+ document.addEventListener('touchend',e=>{const t=e.target,c=e.changedTouches[0];if(!t||t.id!='di'||document.activeElement===t||!c||Math.abs(c.clientX-sx)>8||Math.abs(c.clientY-sy)>8)return;e.preventDefault();if(typeof S!='undefined'&&S.dp){window._kbsw=1;S._dv=t.value;S.dp=0;const m=document.querySelector('.pm');if(m)m.remove();{const k=need();R.style.setProperty('--kbo',k+'px');cur=k;R.classList.toggle('kbon',k>0)}render();const n=document.getElementById('di');if(n){const l=n.value.length;try{n.focus({preventScroll:true})}catch(x){n.focus()}try{n.setSelectionRange(l,l)}catch(x){}}setTimeout(()=>{window._kbsw=0},50);return}apply(need());try{t.focus({preventScroll:true})}catch(x){t.focus()}},{passive:false,capture:true});
 
  /* 相簿按鈕收合延後到鍵盤與輸入列都定位後再進行，避免對焦期間輸入框寬度還在變動造成抖動 */
- document.addEventListener('focusin',e=>{if(e.target&&e.target.id=='di'){const b=e.target.closest('.in');setTimeout(()=>{if(document.activeElement===e.target&&b)b.classList.add('col')},380)}});
+ document.addEventListener('focusin',e=>{if(e.target&&e.target.id=='di'&&!dk()){const b=e.target.closest('.in');setTimeout(()=>{if(document.activeElement===e.target&&b)b.classList.add('col')},380)}});
  document.addEventListener('focusout',e=>{if(e.target&&e.target.id=='di'){const b=e.target.closest('.in');if(b)b.classList.remove('col')}});
  return {open,close,settle,hold,sync}})();
 document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('[data-a=dsend],[data-a=dstop],[data-a=send]');if(b&&document.activeElement&&(document.activeElement.id=='di'||document.activeElement.id=='ci'))e.preventDefault()},true);
@@ -8695,7 +8697,7 @@ html:not(:lang(zh)) .dmh .top h1{letter-spacing:0!important;word-spacing:0!impor
    清單以外的字照舊用 Google 的 Noto Serif TC，字型是同一套 */
 @font-face{font-family:'Noto Serif TC';font-style:normal;font-weight:500;font-display:block;src:url(assets/236c06db21.woff2) format('woff2');unicode-range:U+200B,U+2014,U+25CB,U+3001-3002,U+300C-300D,U+30FB,U+4E00,U+4E03,U+4E09-4E0B,U+4E2D,U+4E5D,U+4E86,U+4E8B-4E8C,U+4E92,U+4E94,U+4EA4,U+4EAB,U+4EBA,U+4EC0,U+4ECA,U+4ED6,U+4EF2,U+4F4D,U+4F55,U+4F5C,U+4F60,U+4F7F,U+4FC2,U+4FE1,U+4FEE,U+5009,U+500B,U+5047,U+505A,U+505C,U+5065,U+5099,U+50B3,U+50D1,U+5115,U+5149,U+514D,U+5165,U+5167-5169,U+516B-516D,U+5171,U+5176,U+518A,U+51C6,U+51F1,U+51FA,U+5206,U+520A,U+5217,U+522A,U+5230,U+5236,U+5275,U+5289,U+529F-52A0,U+52A9,U+52D5,U+52D9,U+52DF,U+52E4,U+5316,U+532F,U+5341,U+5348,U+5357,U+5361,U+5373,U+5377,U+53CB,U+53D6,U+53E3,U+53EA,U+53F0,U+53F2-53F3,U+5408,U+540C-540D,U+5411,U+5433,U+5442,U+544A,U+5468,U+54AA,U+54F2,U+5510,U+5546,U+554F,U+55AE,U+56DB,U+56DE,U+570B,U+5712,U+5716,U+5718,U+5728,U+5730,U+5747,U+574A,U+578B,U+5802,U+5831,U+5834,U+584A,U+586B,U+5883,U+589E,U+5916,U+591A,U+5927,U+5929,U+597D,U+59A4,U+59CB,U+5A77,U+5A92,U+5B50,U+5B5F,U+5B78,U+5B87,U+5B89,U+5B8C,U+5B8F,U+5B9A,U+5BA4,U+5BBF,U+5BE6,U+5BE9,U+5BEB,U+5C08,U+5C0B,U+5C0D-5C0F,U+5C55,U+5C65,U+5CB8,U+5DE5-5DE6,U+5E03,U+5E2B,U+5E33,U+5E6B,U+5E74,U+5E8F,U+5E97,U+5EA7,U+5EAD,U+5EB7,U+5ED6,U+5EE3,U+5EF3,U+5EF7,U+5EFA,U+5F35,U+5F3C,U+5F65,U+5F71,U+5F85,U+5F8C,U+5F90,U+5F97,U+5FB5,U+5FBD,U+5FC3,U+5FC5,U+6025,U+6069,U+606F,U+60C5,U+610F,U+6148,U+61C9,U+61F2,U+6210-6211,U+6240,U+624B,U+6263,U+6279,U+627F-6280,U+6295,U+62DB,U+6388,U+6392,U+63A1-63A2,U+63A8,U+63D0,U+63DB,U+641C,U+64AD,U+64CD,U+64DA,U+64EC,U+6536,U+6539,U+653F,U+6559,U+6578,U+6587,U+6599,U+65B0,U+65BC,U+65C5,U+65E5,U+660E,U+6613,U+6642,U+6674,U+66C6,U+66DD,U+66F8,U+66FE,U+6703,U+6708,U+670D,U+671F,U+672B,U+674E,U+6750,U+6797,U+679C,U+67D4,U+67E5,U+6821,U+6838,U+6848,U+690D,U+694A,U+696D,U+6982,U+6A13,U+6A21,U+6A5F,U+6A94,U+6ABB,U+6B0A,U+6B23,U+6B3E,U+6B50,U+6B61,U+6B77,U+6C42,U+6C5F,U+6C7A,U+6CD5,U+6D0B,U+6D2A,U+6D3B,U+6D88,U+6DAF,U+6DB5,U+6E05,U+6E1B,U+6E2C,U+6E90,U+6E96,U+6E9D,U+6F14,U+7063,U+7167,U+7247-7248,U+734E,U+7389,U+738B,U+73ED,U+7406,U+742A,U+7444,U+751F,U+7522,U+7528,U+7533,U+7562,U+767B-767C,U+767E,U+7684,U+76CA,U+76F4,U+770B,U+771F,U+773C,U+777F,U+77E5,U+77ED,U+7814,U+78BA,U+793A,U+793E,U+7968,U+79C1,U+79D1-79D2,U+79D8,U+7A0B,U+7A4D-7A4E,U+7A76,U+7ACB,U+7AE0,U+7AF6,U+7B2C,U+7BA1,U+7BC7,U+7C21,U+7C4D,U+7CFB,U+7D00,U+7D1A,U+7D22,U+7D30,U+7D44,U+7D50,U+7D66,U+7D71,U+7DA0,U+7DCA,U+7DDA,U+7DE8-7DE9,U+7DEF,U+7DF4,U+7E3D-7E3E,U+7E73,U+7F3A,U+7F6E,U+7F85,U+7F8E,U+7FA4,U+7FD2,U+7FD4,U+7FF0,U+8001,U+8003,U+804A,U+805E,U+8077,U+80B2,U+80FD,U+8166,U+81E3,U+8207-8208,U+820D,U+8272,U+82B8,U+82F1,U+838A,U+8431,U+8449,U+84C1,U+8521,U+856D,U+8607,U+8655,U+865F,U+884C,U+8868,U+88DC,U+897F,U+8981,U+898B,U+8996,U+89BD,U+89C0,U+8A08,U+8A0A,U+8A0E,U+8A2A,U+8A2D,U+8A31,U+8A3B,U+8A55,U+8A5E,U+8A62,U+8A66,U+8A71-8A73,U+8A8D,U+8A9E,U+8AA0,U+8AAA,U+8AB0,U+8AB2,U+8ACB,U+8AD6,U+8AEE,U+8B1B,U+8B1D,U+8B49,U+8B58,U+8B70,U+8B80,U+8C6A,U+8CB8,U+8CBB-8CBC,U+8CBF,U+8CC7,U+8CF4,U+8CFD,U+8D77,U+8DA3,U+8DDD,U+8DE8,U+8EAB,U+8ECA,U+8F09,U+8F14,U+8F2F,U+8FA6,U+8FCE,U+9000-9001,U+901A,U+9031-9032,U+904A-904B,U+9054,U+9060,U+9078,U+908A,U+90B1,U+90ED,U+90FD,U+912D,U+914D,U+9192,U+91CD-91CF,U+91D1,U+9304,U+9577,U+9580,U+958B,U+95A3,U+95B1,U+95DC,U+9650,U+9662,U+9664,U+9673,U+968E,U+969B,U+96A8,U+96B1,U+96C1,U+96F6,U+96FB,U+9716,U+9762,U+97F3,U+9801,U+9805-9806,U+9810,U+984C,U+985E,U+9910,U+9928,U+994B,U+9996,U+9A57,U+9AD4,U+9AD8,U+9EBC,U+9EC3,U+9EDE,U+FF01,U+FF08-FF09,U+FF0C,U+FF1A-FF1B,U+FF1F}
 </style><style>/* ===== 電腦版樣式（V1048）：只在 html.dk 時生效，手機版完全不受影響 ===== */
-html.dk{--ds:226px;--da:348px;--dg:14px;--dpx:26px}
+html.dk{--ds:226px;--da:348px;--dg:14px;--dpx:26px;--pt:.34s;--pe:cubic-bezier(.3,.8,.3,1);--bt:.34s;--be:cubic-bezier(.3,.8,.3,1)}
 html.dk[data-dk="1"]{--ds:74px;--dpx:20px}
 html.dk[data-dk="3"]{--ds:252px;--da:404px;--dg:18px;--dpx:34px}
 html.dk:not(#_) body{background:#dfe8f3}
@@ -8706,16 +8708,14 @@ html.dk:not(#_) .phone:not([class*="th-"]){background:radial-gradient(60% 46% at
 html.dk:not(#_) nav#nav,html.dk:not(#_) .phone>.egl,html.dk:not(#_) .phone>.sb,html.dk:not(#_) body>aside{display:none!important}
 
 /* 中間內容 */
-html.dk:not(#_) .phone #scr{position:absolute!important;left:var(--dl);right:var(--dr);top:0;bottom:0;padding:0 0 56px!important;background:none!important;background-image:none!important;transform:none!important;touch-action:auto;scrollbar-width:thin;scrollbar-color:rgba(90,120,170,.35) transparent;transition:right .34s cubic-bezier(.3,.8,.3,1)}
+html.dk:not(#_) .phone #scr{position:absolute!important;left:var(--dl);right:var(--dr);top:0;bottom:0;padding:0 0 56px!important;background:none!important;background-image:none!important;transform:none!important;touch-action:auto;scrollbar-width:thin;scrollbar-color:rgba(90,120,170,.35) transparent;transition:right var(--pt) var(--pe)}
 html.dk:not(#_) .phone #scr>.hero.hcap{position:relative!important;padding:26px var(--dpx) 14px!important;background:none!important}
 html.dk:not(#_) #scr>.hero.hcap::before,html.dk:not(#_) #scr>.hero.hcap::after,html.dk:not(#_) #scr>.hxs{display:none!important}
 html.dk:not(#_) #scr .hct{font-size:26px;line-height:44px;letter-spacing:.06em}
 html.dk:not(#_) #scr.dktop>.hero .hcb,html.dk:not(#_) #scr.dktop .dkml .hcb{display:none}
 html.dk:not(#_) #scr .hcb{width:44px;height:44px;border-radius:50%;margin-right:8px;background:rgba(255,255,255,.7)}
 html.dk:not(#_) #scr>.pad,html.dk:not(#_) #scr>.lmpg{padding:0 var(--dpx)}
-/* 換頁進場：外層只位移、不動透明度（外層一有透明度，裡面卡片的毛玻璃就看不到後面的背景） */
-html.dk:not(#_) #scr.dkin1>:not(#gcstage):not(#gxstage){animation:dkin .32s cubic-bezier(.2,.7,.3,1) backwards}
-@keyframes dkin{from{translate:0 12px}}
+/* 換頁進場在 80-desk.js 的 enter()：只位移、不動透明度（外層一有透明度，裡面卡片的毛玻璃就看不到後面的背景） */
 html.dk:not(#_) button:not(:disabled){cursor:pointer}
 html.dk:not(#_) :is(button,a,input,textarea,select):focus-visible{outline:2px solid #4c8df6;outline-offset:2px}
 html.dk:not(#_) input:focus-visible{outline:none}
@@ -8779,8 +8779,8 @@ html.dk[data-dk="1"] #dks .dkn em{position:absolute;right:6px;top:4px;min-width:
 html.dk[data-dk="1"] #dks .dku{justify-content:center;padding:8px 0}
 
 /* 右側助理 */
-html.dk:not(#_) #dkc{display:flex;flex-direction:column;position:absolute;right:var(--dg);top:var(--dg);bottom:var(--dg);width:var(--da);box-sizing:border-box;border-radius:26px;overflow:hidden;background:color-mix(in srgb,var(--card) 74%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),inset 0 1px 0 #fff,0 16px 44px -14px rgba(52,84,142,.28);z-index:7;transform:translateX(calc(100% + var(--dg)*2));visibility:hidden;transition:transform .34s cubic-bezier(.3,.8,.3,1),visibility 0s .34s}
-html.dk:not(#_).dkp #dkc{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.3,.8,.3,1)}
+html.dk:not(#_) #dkc{display:flex;flex-direction:column;position:absolute;right:var(--dg);top:var(--dg);bottom:var(--dg);width:var(--da);box-sizing:border-box;border-radius:26px;overflow:hidden;background:color-mix(in srgb,var(--card) 74%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),inset 0 1px 0 #fff,0 16px 44px -14px rgba(52,84,142,.28);z-index:7;transform:translateX(calc(100% + var(--dg)*2));visibility:hidden;transition:transform var(--pt) var(--pe),visibility 0s var(--pt)}
+html.dk:not(#_).dkp #dkc{transform:none;visibility:visible;transition:transform var(--pt) var(--pe)}
 html.dk:not(#_)[data-dk="1"] #dkc{width:min(400px,calc(100% - 28px));background:color-mix(in srgb,var(--card) 94%,transparent);z-index:20}
 #dkc .dkch{display:flex;align-items:center;gap:2px;padding:14px 10px 8px 18px}
 #dkc .dkch b{font-size:16px}
@@ -8807,7 +8807,8 @@ html.dk:not(#_) #dkc .bub.me{background:color-mix(in srgb,var(--blue) 19%,var(--
 :is(#dkc,.dkgh) .dkin button{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
 :is(#dkc,.dkgh) .dkin button:hover{background:var(--soft)}
 :is(#dkc,.dkgh) .dkin .dksd{background:var(--navy);color:var(--card)}:is(#dkc,.dkgh) .dkin .dksd:hover{background:color-mix(in srgb,var(--navy) 88%,#fff)}
-html.dk:not(#_) #dkf{display:flex;align-items:center;gap:9px;position:absolute;right:24px;bottom:24px;height:52px;padding:0 20px 0 17px;border-radius:26px;background:var(--navy);color:var(--card);font-size:15px;font-weight:600;box-shadow:0 14px 34px -10px rgba(20,38,80,.6);z-index:7;transition:transform .16s,opacity .2s}
+html.dk:not(#_) :is(#dkf,.dkfc){display:flex;align-items:center;gap:9px;height:52px;padding:0 20px 0 17px;border-radius:26px;background:var(--navy);color:var(--card);font-size:15px;font-weight:600;box-shadow:0 14px 34px -10px rgba(20,38,80,.6)}
+html.dk:not(#_) #dkf{position:absolute;right:24px;bottom:24px;z-index:7;transition:transform .16s,opacity .2s}
 html.dk:not(#_) #dkf:hover{transform:translateY(-2px)}
 html.dk:not(#_).dkp #dkf{opacity:0;pointer-events:none}
 
@@ -8826,9 +8827,11 @@ html.dk:not(#_) #dkbg .ocbg{left:0;top:0;width:100%;height:100%;aspect-ratio:aut
 html.dk:not(#_) #dkbg .ocsk{left:0;top:0;width:100%;height:var(--skh)}
 html.dk:not(#_) #dkbg .ocmv{left:0;top:0;width:100%;height:calc(var(--skh)*.6067);aspect-ratio:auto}
 html.dk:not(#_) #dkbg .occl{height:calc(var(--skh)*.6147)}
-html.dk:not(#_) #dkbg :is(.ocbl,.ocrf,.ocbe,.ochct,.ocfb,.ocff){transition:left .34s cubic-bezier(.3,.8,.3,1);translate:0 var(--py,0px)}
+html.dk:not(#_) #dkbg :is(.ocbl,.ocrf,.ocbe,.ochct,.ocfb,.ocff){transition:left var(--bt) var(--be);translate:0 var(--py,0px)}
 html.dk:not(#_) #dkbg .ocbl{left:calc(var(--sx) + var(--sw)*.473282);top:calc(var(--st) + var(--sw)*.229007);width:calc(var(--sw)*.526718);opacity:var(--po,1)}
-html.dk:not(#_).dkp:not([data-dk="1"]) #dkbg .ocbl{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 120px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 120px),transparent)}
+/* 助理開著時大樓右緣慢慢淡進玻璃裡；收起來的途中等大樓快到位才變回實心，不會看到一條直直的切邊 */
+html.dk:not(#_) #dkbg .ocbl{--mk:0px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--mk)),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--mk)),transparent);transition:left var(--bt) var(--be),--mk calc(var(--bt)*.45) ease calc(var(--bt)*.5)}
+html.dk:not(#_).dkp:not([data-dk="1"]) #dkbg .ocbl{--mk:120px;transition:left var(--bt) var(--be),--mk calc(var(--bt)*.4) ease}
 html.dk:not(#_) #dkbg .ocrf{left:calc(var(--sx) + var(--sw)*.559796);top:calc(var(--st) + var(--sw)*.364714);width:calc(var(--sw)*.28838)}
 html.dk:not(#_) #dkbg .ocbe{left:calc(var(--sx) + var(--sw)*.6175);top:calc(var(--st) + var(--sw)*.325658);width:calc(var(--sw)*.0712);height:calc(var(--sw)*.0712);margin:calc(var(--sw)*-.0356)}
 html.dk:not(#_) #dkbg .ochct{left:calc(var(--sx) - var(--sw)*.06);top:var(--st);width:calc(var(--sw)*1.12);height:calc(var(--sw)*1.248684)}
@@ -8847,7 +8850,8 @@ html.dk:not(#_)[data-dk="3"] .dkhero .hh{font-size:62px}html.dk:not(#_)[data-dk=
 html.dk:not(#_) .dkhero .hs{margin:0;font-size:11.5px;filter:none}
 .dksm{margin-top:20px;font-size:15px;color:#22375f;font-weight:500}
 html.dk:not(#_) .dkhero .hsw{position:relative;top:auto;width:min(520px,60%);margin:22px 0 0;box-sizing:border-box}
-html.dk:not(#_).dkp:not([data-dk="1"]) .dkhero .hsw{display:none}
+/* 助理開著時，輸入列在助理那邊，首頁不再放第二條 */
+html.dk:not(#_).dkp:not([data-dk="1"]) .dkhero .hsw,html.dk:not(#_).dkp:not(.dktour) .dkhero .hsw{display:none}
 html.dk:not(#_) .phone[class*="th-"] :is(.dkk,.dksm){color:var(--ink)}
 html.dk.dklow{--st:-116px}html.dk.dklow .dkhero{padding:30px 4px 20px}html.dk.dklow:not(#_) .dkhero .hh{font-size:42px;margin:9px 0 10px}html.dk.dklow .dksm{margin-top:13px}html.dk.dklow:not(#_) .dkhero .hsw{margin-top:16px}
 /* 深色佈景：標誌反白 */
@@ -8933,7 +8937,9 @@ html[data-dkc="3"] .dkmsg{grid-template-columns:350px minmax(0,1fr)}
 .dkml{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(90,120,170,.3) transparent;position:relative}
 html.dk:not(#_) .dkml>.hero{background:none!important;padding:26px 14px 8px 22px!important;min-height:0!important;position:relative!important}html.dk:not(#_) .dkml>.hero::before,html.dk:not(#_) .dkml>.hero::after,html.dk:not(#_) .dkml>.hxs{display:none!important}
 html.dk:not(#_) .dkml>.pad{padding:0 10px 0 var(--dg)}html.dk:not(#_) .dkml .chips{flex-wrap:wrap!important;overflow:visible!important;margin:0!important;padding:4px 10px 10px var(--dg)!important}
-html.dk:not(#_) .dkmr :is(.hcb,[data-a="back"]){display:none}
+html.dk:not(#_) .dkmr :is(.hcb,[data-a="back"]){display:none}html.dk:not(#_) .dkmr .dmh .top{min-height:36px}
+/* clip：對話區下緣藏著 28px 的裝飾，用 hidden 的話瀏覽器在點輸入框、點按鈕時會偷偷往下捲，整個對話就晃一下 */
+html.dk:not(#_) :is(.dkmr:not(.dksc),.dkmr>.chat){overflow:hidden;overflow:clip}
 .dkmr{position:relative;min-width:0;margin:var(--dg) var(--dg) var(--dg) 0;border-radius:26px;overflow:hidden;background:color-mix(in srgb,var(--card) 62%,transparent);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),0 16px 44px -18px rgba(52,84,142,.24)}
 
 /* 彈出視窗：手機從下面滑上來，電腦改成置中對話框 */
@@ -8982,7 +8988,11 @@ html.dk:not(#_) .dkspl .hero.hcap{background:none!important;padding:24px 22px 10
 html.dk:not(#_) .dkspl .hero.hcap::before,html.dk:not(#_) .dkspl .hero.hcap::after,html.dk:not(#_) .dkspl .hxs{display:none!important}
 html.dk:not(#_) .dkspl .dkmr .hct{font-size:20px}
 html.dk:not(#_) .dkspl .dkml>.pad{padding:0 14px 30px 22px}html.dk:not(#_) .dkspl .dkmr>.pad{padding:0 20px 30px}
-html.dk:not(#_) .dkspl .item.dkon,html.dk:not(#_) .dkml .crow.dkon{background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:12px;box-shadow:0 0 0 8px color-mix(in srgb,var(--blue) 12%,transparent)}
+/* 左邊列表目前選到的那一列：剛好一列高、左右各多 8px，不壓到上下兩列 */
+html.dk:not(#_) .dkspl .item.dkon,html.dk:not(#_) .dkml .item.dkon{--on:color-mix(in srgb,var(--blue) 12%,transparent);background:var(--on);box-shadow:0 0 0 8px var(--on);border-color:transparent;clip-path:inset(0 -8px round 14px)}
+html.dk:not(#_) .dkml button.item:not(.dkon):hover{--on:color-mix(in srgb,var(--blue) 5%,transparent);background:var(--on);box-shadow:0 0 0 8px var(--on);clip-path:inset(0 -8px round 14px)}
+html.dk:not(#_) .dkml .crow.dkon>.cfg{background:color-mix(in srgb,var(--blue) 12%,var(--card))!important}
+html.dk:not(#_) .dkml .crow:not(.dkon):hover>.cfg{background:color-mix(in srgb,var(--blue) 5%,var(--card))!important}
 .dkdrag,.dkdrag *{cursor:grabbing!important;user-select:none!important}
 /* 月曆 */
 .dkcalw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -9005,6 +9015,20 @@ html.dk:not(#_) #scr[data-pg="acal"]>.pad>.row{max-width:460px}
 html.dk:not(#_):not(.dkp) .phone #scr{padding-bottom:110px!important}
 html.dk:not(#_):not(.dkp) .phone:has(#scr[data-pg="dm"]) #dkf{bottom:102px}
 html.dk:not(#_) #dkc .chip:is(.on,.sel){background:color-mix(in srgb,var(--blue) 15%,var(--card))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--blue) 48%,transparent)!important}
+
+/* 對話的 ＋、貼圖、相簿：浮在輸入列上方的小視窗，輸入列留在原地（V1049） */
+html.dk:not(#_) .chat>.kbp.dkpop{position:absolute;z-index:6;left:12px;bottom:calc(var(--inh,64px) + 6px);width:min(392px,calc(100% - 24px));height:auto!important;max-height:min(410px,calc(100% - var(--inh,64px) - 90px));margin:0!important;padding:20px 12px 16px!important;border-radius:24px!important;background:var(--card)!important;box-shadow:0 22px 54px -16px rgba(29,44,82,.42),0 0 0 .5px rgba(52,84,142,.16)!important;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(90,120,170,.3) transparent;transform-origin:22px 100%;animation:dkpop .2s cubic-bezier(.2,.8,.3,1)}
+html.dk:not(#_) .chat>.kbp.dkpop.dkstl{animation:none}
+@keyframes dkpop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+html.dk:not(#_) .dkpop.k-photo{padding:12px!important}html.dk:not(#_) .dkpop.k-photo .kbp2{margin:0;border-radius:16px}
+html.dk:not(#_) .dkpop.k-stk{padding-top:14px!important}html.dk:not(#_) .dkpop .stt{margin:0 0 8px;padding:0 2px 8px;border-color:var(--line)}
+html.dk:not(#_) .dkpop .kbt{color:var(--ink)}html.dk:not(#_) .dkpop .kbt span{color:var(--ink)!important}
+html.dk:not(#_) .dkpop .kbt{padding:8px 2px;border-radius:14px}html.dk:not(#_) .dkpop .kbg{gap:8px 4px!important}html.dk:not(#_) .dkpop .kbt:hover,html.dk:not(#_) .dkpop .stg button:not(.sel):hover{background:var(--soft)}
+html.dk:not(#_) .dkpop>.mut{margin-top:12px}
+html.dk:not(#_) .chat>.in .dkop{background:#cfe0ff!important;color:var(--blue)}html.dk:not(#_) .chat>.in [data-a="dplus"].dkop{border-radius:50%}html.dk:not(#_) .chat>.in [data-a="dplus"].dkop svg{transform:rotate(45deg)}
+#stkpv.dkpv:not(#_) .pv{padding:14px}#stkpv.dkpv:not(#_) img{width:130px;height:130px}
+#stkpv.dkpv:not(#_){right:auto;height:158px;border-radius:24px;background:var(--card);box-shadow:0 22px 54px -16px rgba(29,44,82,.42),0 0 0 .5px rgba(52,84,142,.16)}
+html.dk:not(#_) .phone:has(.dkpop) #dkf{opacity:0;pointer-events:none}
 </style><style>/* ===== 電腦版的使用引導（V1048）：真的畫面上打光＋說明卡，樣式和手機引導卡同一套深藍、白色按鈕 ===== */
 html.dk:not(#_) #onb.dkt{display:block;padding:0;background:none!important;overflow:hidden;overflow:clip;color:#fff}
 html.dk:not(#_) #onb.dkt::before,html.dk:not(#_) #onb.dkt::after{display:none!important}
@@ -9036,7 +9060,6 @@ html.dk:not(#_) .dktb button:focus-visible{outline:2px solid rgba(255,255,255,.7
 #onb .dktb .supq{width:100%;max-width:none;box-sizing:border-box;margin-top:16px;padding:16px;-webkit-backdrop-filter:none;backdrop-filter:none}
 #onb .dktb .sulq{margin:15px 0 8px}#onb .dktb .sucq{cursor:pointer}#onb .dktb .sucq:not(.on):hover{background:rgba(255,255,255,.2)}
 #onb .dktb .supq+.dktf{margin-top:14px;min-height:42px}
-html.dktour:not(#_) #scr.dkin1>*{animation:none!important}
 #dkc .dkdb{display:flex;align-items:center;justify-content:center;gap:7px;transition:background-color .25s}#dkc .dkdb.ok{background:#1f9d70}
 /* 按鈕滑進輸入框 */
 .dkgh{position:absolute;left:0;top:0;z-index:260;pointer-events:none;display:grid;place-items:center;border-radius:26px;will-change:transform}
@@ -9044,6 +9067,28 @@ html.dktour:not(#_) #scr.dkin1>*{animation:none!important}
 .dkgh>span{position:relative;color:#10224a;font-weight:700;font-size:16px;white-space:nowrap}
 .dkgh>.cp{position:absolute!important;left:0;top:0;width:100%;height:100%;box-sizing:border-box;margin:0!important}
 .dkpu{animation:dkpu 1.05s ease-out}@keyframes dkpu{0%{outline:0 solid rgba(96,146,250,.5);outline-offset:0}100%{outline:16px solid rgba(96,146,250,0);outline-offset:0}}
+</style><style>/* ===== 收合、打開助理時的輸入列動畫（V1049） ===== */
+/* 面板、內容區、大樓用同一組時間，才不會各動各的 */
+@property --mk{syntax:'<length>';inherits:true;initial-value:0px}
+html.dkfly{--pt:.43s;--pe:cubic-bezier(.45,.05,.15,1);--bt:.43s;--be:cubic-bezier(.45,.05,.15,1)}
+html.dkfly.dkfh{--pt:.52s;--pe:cubic-bezier(.4,.06,.15,1);--bt:.66s}
+/* 首頁打開助理：可以捲動的範圍先維持整個寬度，等助理到位再縮，右邊的卡片才不會一開始就被切掉 */
+html.dk:not(#_) .phone #scr.dkfx{right:0;padding-right:var(--dr)!important}
+html.dk:not(#_) #scr.dkfx .dkh{overflow:visible}
+html.dk:not(#_).dkfly #dkc .dkin{opacity:0}
+html.dk:not(#_).dkfly .dkhero .hsw{visibility:hidden}
+html.dk:not(#_).dkfly #dkf{opacity:0;pointer-events:none}
+.dkgf{border-radius:30px;place-items:stretch}
+.dkgf>.dksw{inset:0;border-radius:30px;background:none;box-shadow:0 24px 50px -14px rgba(20,38,84,.4)}
+html.dk:not(#_) .dkgf>.dkrg{position:absolute!important;inset:-7px;width:auto;height:auto;margin:0;box-sizing:border-box;visibility:visible;animation:none;transition:none}
+html.dk:not(#_) .dkgf>.dkfc{right:auto;bottom:auto;width:auto;min-width:100%;transition:none;opacity:1}
+html.dk:not(#_) .dkgf>.cp{z-index:1}
+.dkgf :is(input,span,b){white-space:nowrap}
+/* 移動中的卡片：格子的列高先固定住，自己的寬高慢慢變，不會推到別人 */
+html.dk:not(#_) .dkfm{justify-self:start!important;align-self:start!important;box-sizing:border-box!important;min-height:0!important}
+html.dk:not(#_) .dkfw{box-sizing:border-box!important;max-width:none}
+html.dk:not(#_) .dkfm.card{overflow:hidden}
+.dkout{position:absolute;inset:0;pointer-events:none;z-index:0}
 </style><script>/* 39-two.js */
 /* ---------- 兩位示範學生（12/23） ----------
    登入頁用學號分辨：11200000 大倉咪（大○咪）、11200001 小倉咪（小○咪）。STU 在 base.html 最前面設定。
@@ -11572,16 +11617,21 @@ const cName=n=>T(n,window.tr?tr(n):n);
 /* ---------- 開關與尺寸 ---------- */
 let keep=null,ovl=0;try{keep=localStorage.getItem('ocue_dkp')}catch(e){}
 const pOpen=()=>DK.tier>=2?keep!=='0':!!ovl;
-function setP(v){if(DK.tier>=2){keep=v?'1':'0';try{localStorage.setItem('ocue_dkp',keep)}catch(e){}}else ovl=v?1:0;size();if(cur()=='gpt')setTimeout(()=>dispatchEvent(new Event('resize')),360);/* 樹的位置跟著新的寬度重算 */if(v)setTimeout(()=>{const i=$i('dki');if(i&&matchMedia('(hover:hover)').matches)i.focus({preventScroll:true})},260)}
-function size(){R.classList.toggle('dkp',DK.on&&pOpen());R.style.setProperty('--dkh',ph.clientHeight+'px');R.style.setProperty('--dkw',ph.clientWidth+'px');/* 筆電扣掉瀏覽器上方，高度常常只剩六百多：標題區縮小一點，今天的課不用捲就看得到 */R.classList.toggle('dklow',DK.on&&ph.clientHeight<760);const w=$('#scr').clientWidth||800;DK.w=w;const c=w>=1080?3:w>=640?2:1;if(c!=DK.cols||R.dataset.dkc!=c){DK.cols=c;R.dataset.dkc=c}}
+const put=v=>{if(DK.tier>=2){keep=v?'1':'0';try{localStorage.setItem('ocue_dkp',keep)}catch(e){}}else ovl=v?1:0;size()};
+/* 使用者自己打開、收起助理：輸入列會移動過去（82-fly.js）；游標馬上進到助理的輸入框，動畫途中打的字也不會漏掉 */
+function setP(v){v=!!v;const d=v!==pOpen()&&DK.fly?DK.fly(v,()=>put(v)):0;if(!d)put(v);
+ if(cur()=='gpt')setTimeout(()=>dispatchEvent(new Event('resize')),(d||340)+30);/* 樹的位置跟著新的寬度重算 */
+ if(v){const i=$i('dki');if(i&&matchMedia('(hover:hover)').matches){i.focus({preventScroll:true});const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}}}}
+function size(){R.classList.toggle('dkp',DK.on&&pOpen());R.style.setProperty('--dkh',ph.clientHeight+'px');R.style.setProperty('--dkw',ph.clientWidth+'px');/* 筆電扣掉瀏覽器上方，高度常常只剩六百多：標題區縮小一點，今天的課不用捲就看得到 */R.classList.toggle('dklow',DK.on&&ph.clientHeight<760);const sc=$('#scr'),w=sc.clientWidth-(parseFloat(getComputedStyle(sc).paddingRight)||0)||800;DK.w=w;const c=w>=1080?3:w>=640?2:1;if(c!=DK.cols||R.dataset.dkc!=c){DK.cols=c;R.dataset.dkc=c}}
 function fit(){const w=ph.clientWidth,h=ph.clientHeight,on=w>=760&&h>=560,t=on?(w>=1600?3:w>=1250?2:1):0;
+ if(DK.flyStop)DK.flyStop();
  if(on==DK.on&&t==DK.tier){if(on)size();return}
  const was=DK.on;DK.on=on;DK.tier=t;R.classList.toggle('dk',on);if(on)R.dataset.dk=t;else delete R.dataset.dk;
  if(on){mount();size()}else{R.classList.remove('dkp','dklow');try{NV.init=0}catch(e){}}
  if(was!=on){K=1;try{render()}catch(e){console.warn('dk',e)}}else side()}
 DK.fit=fit;DK.isOpen=pOpen;
 /* 引導用：打開或收起助理，不記成使用者的選擇 */
-DK.pan=v=>{v=!!v;if(DK.tier>=2){if((keep!=='0')!==v)keep=v?null:'0'}else ovl=v?1:0;size()};
+DK.pan=v=>{v=!!v;if(DK.flyStop)DK.flyStop();if(DK.tier>=2){if((keep!=='0')!==v)keep=v?null:'0'}else ovl=v?1:0;size()};
 
 /* ---------- 左側選單 ---------- */
 const PG={att:'gx',grs:'gx',tgrade:'tgradel',temg:'emgc',idopen:'idc'};
@@ -11602,8 +11652,8 @@ function side(){const e=$i('dks');if(!e)return;const N=NAV();NL=[...N.A,...N.B];
  const who=r=='s'?[`<img src="${IMG.av}" alt="">`,STU.mk,STU.cls]:r=='t'?[av((u.n||'師')+' 老師',38),(u.n||'')+' 老師','教師']:[`<span class="dkua">${ic('user',20)}</span>`,u.u||u.n||'','行政人員'];
  const h=`<button class="dklg" data-a="tab" data-v="home" aria-label="OCue"><img src="${IMG.logo}" alt="OCue"><span>SMART<br>CAMPUS</span></button><div class="dknv">${N.A.map(row).join('')}<div class="dkt"><span>${N.t}</span>${r=='s'?`<button data-a="svcsh">${T('編輯','Edit')}</button>`:''}</div>${N.B.map(row).join('')}</div><button class="dku${S.stack[0]=='me'?' on':''}" data-a="tab" data-v="me">${who[0]}<span><b>${esc(who[1])}</b><small>${esc(who[2])}</small></span></button>`;
  if(h!==sideH){const nv=e.querySelector('.dknv'),st=nv?nv.scrollTop:0;sideH=h;e.innerHTML=h;const n2=e.querySelector('.dknv');if(n2)n2.scrollTop=st}
- /* 選單第一層的頁面不用返回鍵 */
- const lone=S.stack.length==1||(S.stack.length==2&&S.stack[0]=='home'&&ac&&ac.p==S.stack[1]);$('#scr').classList.toggle('dktop',lone);bgSync()}
+ /* 選單第一層的頁面不用返回鍵；左右分割時看左邊列表是第幾層，點了右邊的內容，標題才不會被返回鍵推開 */
+ const st=MD[r+':'+cur()]&&$('#scr').dataset.lay=='split'?S.stack.slice(0,-1):S.stack,lone=st.length==1||(st.length==2&&st[0]=='home'&&ac&&ac.p==st[1]);$('#scr').classList.toggle('dktop',lone);bgSync()}
 
 /* ---------- 右側助理 ---------- */
 const cm=()=>$i('dkcm');let lastH='';
@@ -11616,7 +11666,7 @@ DK.demoIn=()=>{const c=cm();c.innerHTML=empty();c.scrollTop=0;$i('dkq').innerHTM
 DK.sync=()=>{const c=cm();if(!c||!DK.on||DK.busy||DK.demo)return;const h=chatH();if(h!==lastH){const add=S.chat.length&&lastH&&h.length>lastH.length,st=c.scrollTop;lastH=h;c.innerHTML=h;try{syncReg()}catch(e){}if(!S.chat.length)c.scrollTop=0;else if(add)toB(c);else c.scrollTop=st}DK.chips()};
 /* 考試作答中：選單和助理都收起來，助理也不回答（和手機版的規定一樣） */
 const inEx=()=>{try{return !!(S.lm&&S.lm.ez&&S.lm.ez.st=='doing'&&cur()=='lmz')}catch(e){return false}};
-DK.ask=q=>{if(inEx())return toast(T('考試期間校園助理暫停使用','The assistant is off during exams'));q=String(q||'').trim();if(!q||DK.busy)return;const c=cm();if(!c)return;if(!pOpen())setP(1);
+DK.ask=q=>{if(inEx())return toast(T('考試期間校園助理暫停使用','The assistant is off during exams'));q=String(q||'').trim();if(!q||DK.busy)return;const c=cm();if(!c)return;if(!pOpen()){const h=$i('hq');if(h)h.value='';/* 這句已經送出，不用帶過去 */setP(1)}
  if(!S.chat.length)c.innerHTML='';S.typing=false;S._lq=q;S.chat.push({me:1,t:q});c.appendChild(mk(bubM(S.chat[S.chat.length-1],S.chat.length-1),'mi'));
  const ty=mk(TYP(),'mi');c.appendChild(ty);toB(c,1);DK.busy=1;clearTimeout(DK._b);DK._b=setTimeout(done,9000);DK.chips();setTimeout(()=>askRun(q,ty),520)};
 const done=()=>{DK.busy=0;lastH=chatH();DK.chips()};
@@ -11731,9 +11781,15 @@ const MDL={'t:thw':'選一位學生開始批改','a:astu':'選一位學生查看
 const two=(l,r)=>{$('#scr').dataset.lay='split';return `<div class="dkmsg dkspl"><div class="dkml">${norm(l)}</div><div class="dkmr dksc">${norm(r)}</div></div>`};
 Object.keys(MDL).forEach(k=>{const p=k.slice(2);DK.P[k]=()=>DK.cols<2?SC[p]():two(SC[p](),`<div class="dkno dklg0">${ic('user',30)}<span>${MDL[k]}</span></div>`)});
 Object.keys(MD).forEach(k=>{const p=k.slice(2),m=MD[k];DK.P[k]=()=>{if(DK.cols<2||S.stack[S.stack.length-2]!=m[0])return SC[p]();m[3]&&m[3]();const r=SC[p]();return two(SC[m[0]](),r)}});
-const mdOn=()=>{const m=MD[ROLE()+':'+cur()];if(!m)return;const id=String(m[2]());document.querySelectorAll('#scr .dkml [data-a="'+m[1]+'"]').forEach(b=>b.classList.toggle('dkon',b.dataset.v==id))};
+const mdOn=()=>{if(cur()=='dm')document.querySelectorAll('#scr .dkml :is(.crow,[data-a="tdm"])').forEach(b=>b.classList.toggle('dkon',(b.dataset.ck||b.dataset.v)==S.cur));const m=MD[ROLE()+':'+cur()];if(!m)return;const id=String(m[2]());document.querySelectorAll('#scr .dkml [data-a="'+m[1]+'"]').forEach(b=>b.classList.toggle('dkon',b.dataset.v==id))};
 DK.P['s:msg']=DK.P['t:msg']=()=>split(`<div class="dkno dklg0">${ic('chat',30)}<span>${T('選一個對話開始','Pick a conversation')}</span></div>`);
-DK.P.dm=()=>ROLE()=='a'?SC.dm():split(SC.dm());
+/* 對話的輸入列固定在底部不動（電腦有自己的鍵盤）：＋、貼圖、相簿改成浮在輸入列上方的小視窗，不再把輸入列往上推 */
+let dp0=0;
+const dmH=()=>{const dp=S.dp,had=dp0==dp;dp0=dp||0;if(!dp)return SC.dm();const d=document.createElement('div');d.innerHTML=SC.dm();const p=d.querySelector('.kbp');S.dp=0;d.innerHTML=SC.dm();S.dp=dp;const b=d.querySelector('.chat>.in');if(p&&b){p.removeAttribute('style');p.classList.add('dkpop','k-'+dp);if(had)p.classList.add('dkstl');b.after(p);const q=b.querySelector('[data-a="'+{menu:'dplus',stk:'dstk',photo:'dphoto'}[dp]+'"]');if(q)q.classList.add('dkop')}return d.innerHTML};
+const popFix=()=>{const c=$('#scr .chat'),i=c&&c.querySelector(':scope>.in');if(!i)return;c.style.setProperty('--inh',Math.round(c.getBoundingClientRect().bottom-i.getBoundingClientRect().top)+'px');/* 貼圖的小視窗靠在貼圖按鈕上方 */const p=c.querySelector('.dkpop.k-stk'),b=i.querySelector('.dkop');if(p&&b){const C=c.getBoundingClientRect(),r=b.getBoundingClientRect().right-C.left+14,x=Math.max(12,Math.min(r,C.width-12)-p.offsetWidth);p.style.left=x+'px';p.style.transformOrigin=(r-x-30)+'px 100%'}};
+/* 貼圖的預覽放在小視窗上面 */
+const stkFix=()=>{const o=$i('stkpv'),p=$('#scr .dkpop');if(!o||!p)return;const q=p.getBoundingClientRect();o.classList.add('dkpv');o.style.cssText=`left:${q.left}px;width:${q.width}px;bottom:${innerHeight-q.top+8}px`};
+DK.P.dm=()=>ROLE()=='a'?dmH():split(dmH());
 
 /* ---------- 依區塊分欄 ----------
    手機版每一頁都是「標題＋卡片」一路往下疊。電腦上把「標題＋它底下的卡片」當成一塊：
@@ -11762,28 +11818,38 @@ function flow(){const s=$('#scr');if(['home','msg','dm'].includes(s.dataset.pg))
 function lay1(s){if(s.dataset.lay!='grid'||DK.cols<2)return;const W=s.clientWidth;s.querySelectorAll(':scope>.pad').forEach(p=>{const L=p.querySelectorAll(':scope>.lmpg');(L.length?[...L]:[p]).forEach(x=>flowPad(x,W))});s.querySelectorAll(':scope>.lmpg').forEach(x=>flowPad(x,W))}
 
 /* ---------- 接到原本的流程 ---------- */
+/* 進到新的一頁才有的小小上移；直接動整個內容區，同一頁重畫時就不會又跳一次 */
+let EN=[];const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+const enter=()=>{EN.forEach(a=>a.cancel());EN=[];const s=$('#scr');if(!s.animate||calm()||R.classList.contains('dktour'))return;const g=[...s.children].filter(e=>e.id=='gcstage'||e.id=='gxstage');EN=(g.length?[...s.children].filter(e=>!g.includes(e)):[s]).map(e=>e.animate([{translate:'0 12px'},{translate:'0 0'}],{duration:320,easing:'cubic-bezier(.2,.7,.3,1)'}))};
+DK.still=()=>{EN.forEach(a=>a.cancel());EN=[]};
+/* 左右分割的頁面換右邊的內容時，左邊列表沿用原本那一份：一樣的留著，有變的那幾列才換，頭像不會重新載入、捲動位置也不會動 */
+const same=(x,y)=>{[...x.attributes].forEach(t=>{if(!y.hasAttribute(t.name))x.removeAttribute(t.name)});[...y.attributes].forEach(t=>{if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value)})};
+const morph=(o,n)=>{const a=[...o.childNodes],b=[...n.childNodes];b.forEach((y,i)=>{const x=a[i];if(!x)o.append(y);else if(x.isEqualNode(y))return;else if(x.nodeType==1&&y.nodeType==1&&x.tagName==y.tagName&&x.tagName!='svg'&&x.childNodes.length&&y.childNodes.length){same(x,y);morph(x,y)}else x.replaceWith(y)});a.slice(b.length).forEach(x=>x.remove())};
+const GRP=()=>{const c=cur(),k=ROLE()+':'+c;return c=='msg'||c=='dm'?ROLE()+':msg':MD[k]?ROLE()+':'+MD[k][0]:MDL[k]?k:''};
+let g0='';
 {const _r=render;render=function(){if(!DK.on)return _r.apply(this,arguments);
  if(S.stack.includes('chat')){S.stack=S.stack.filter(x=>x!='chat');if(!S.stack.length)S.stack=['home'];if(!pOpen())setP(1)}
- const ml=document.querySelector('.dkml'),ms=ml?ml.scrollTop:null,p0=DK.last,p1=S.stack.join('>');DK.last=p1;
+ const ml=document.querySelector('#scr .dkml'),ms=ml?ml.scrollTop:null,sx=ml?[...ml.querySelectorAll('*')].filter(e=>e.scrollLeft>0).map(e=>[e,e.scrollLeft]):[],p0=DK.last,p1=S.stack.join('>'),g1=GRP(),stay=!!(ml&&g1&&g1==g0);DK.last=p1;g0=g1;
  /* 正在打字的欄位，畫面重畫之後要接著打 */
  const ae=document.activeElement,fid=ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&ae.id&&ae.closest('#scr')?ae.id:'',fs=fid?ae.selectionStart:0;
- const v=_r.apply(this,arguments);try{R.classList.toggle('dkexm',inEx());flow();side();mdOn();DK.sync();if(fid&&p0===p1){const n=$i(fid);if(n&&document.activeElement!==n){n.focus({preventScroll:true});try{n.setSelectionRange(fs,fs)}catch(e){}}}const m2=document.querySelector('.dkml');if(m2&&ms!=null)m2.scrollTop=ms;
-  if(p0!==p1){const s=$('#scr');s.classList.remove('dkin1');void s.offsetWidth;s.classList.add('dkin1')}}catch(e){console.warn('dk',e)}return v};window.render=render}
+ const v=_r.apply(this,arguments);try{R.classList.toggle('dkexm',inEx());flow();side();mdOn();{const n=document.querySelector('#scr .dkml');if(n&&ml&&n!==ml&&stay){morph(ml,n);same(ml,n);n.replaceWith(ml);sx.forEach(([e,x])=>e.scrollLeft=x)}}if(S.dp)popFix();else document.querySelectorAll('#scr .dkpop,#scr .dkop').forEach(e=>{if(e.matches('.dkpop'))e.remove();else e.classList.remove('dkop')});DK.sync();if(fid&&p0===p1){const n=$i(fid);if(n&&document.activeElement!==n){n.focus({preventScroll:true});try{n.setSelectionRange(fs,fs)}catch(e){}}}const m2=document.querySelector('.dkml');if(m2&&ms!=null&&stay)m2.scrollTop=ms;
+  if(p0!==p1&&!(stay&&document.querySelector('#scr .dkml')))enter()}catch(e){console.warn('dk',e)}return v};window.render=render}
 {const _a=act;act=function(a,v){if(DK.on){
- if(a=='dkgo'){const x=NL[+v];if(!x)return;pick=x.k||'';if(DK.tier==1&&ovl){ovl=0;size()}if(x.a!='tab')S.stack=['home'];return act(x.a,x.v)}
+ if(a=='dkgo'){const x=NL[+v];if(!x)return;pick=x.k||'';if(DK.tier==1&&ovl){if(x.a=='tab'&&S.stack.length==1&&S.stack[0]==x.v)setP(0);else{ovl=0;size()}}if(x.a!='tab')S.stack=['home'];return act(x.a,x.v)}
  if(a=='dkp'){setP(!pOpen());return}
  if(a=='dksend'){dkSend();return}
  if(a=='newchat'){S.chat=[];S.sug=null;DK.busy=0;clearTimeout(DK._b);lastH='';DK.sync();const i=$i('dki');if(i)i.focus();return}
  /* 訊息頁換人：直接換右邊的對話，不要一層一層疊上去 */
- if(a=='go'&&/^dm:/.test(v||'')&&cur()=='dm')S.stack.pop();
+ if(a=='go'&&/^dm:/.test(v||'')&&cur()=='dm'){S.stack.pop();const e=document.activeElement;if(e&&e.id=='di')e.blur()/* 換了人就要整塊重畫 */}
  {const m=MD[ROLE()+':'+cur()];if(m&&a==m[1])S.stack.pop()}
  if(a=='dkcm'||a=='dkcd'){calAct(a,v);return}
- if(a=='tab'&&v=='home'&&S.stack.length==1&&S.stack[0]=='home'){$('#scr').scrollTo({top:0,behavior:'smooth'});return}}
+ if(a=='tab'&&v=='home'&&S.stack.length==1&&S.stack[0]=='home'){$('#scr').scrollTo({top:0,behavior:'smooth'});return}
+ if(a=='stk'){const r=_a.apply(this,arguments);stkFix();return r}}
  return _a.apply(this,arguments)}}
 document.addEventListener('keydown',e=>{if(!DK.on)return;const t=e.target,ty=t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName);
  if(t&&t.id=='dki'&&e.key=='Enter'&&!e.isComposing&&e.keyCode!=229){e.preventDefault();dkSend();return}
  if(t&&(t.id=='onu'||t.id=='onp')&&e.key=='Enter'&&!e.isComposing){e.preventDefault();act('onblogin');return}
- if(e.key=='Escape'){if($i('shw'))act('shclose');else if(ty)t.blur();return}
+ if(e.key=='Escape'){if($i('shw'))act('shclose');else if(cur()=='dm'&&S.dp)act('dclose');else if(ty)t.blur();return}
  /* 成績表：Enter、上下鍵跳到上一位、下一位同學的同一欄 */
  if(t&&t.classList&&t.classList.contains('tgbi')&&/^(Enter|ArrowDown|ArrowUp)$/.test(e.key)){const td=t.closest('td'),tr=td.parentNode,i=[...tr.children].indexOf(td),n=e.key=='ArrowUp'?tr.previousElementSibling:tr.nextElementSibling,q=n&&n.children[i]&&n.children[i].querySelector('input');if(q){e.preventDefault();q.focus();q.select()}return}
  if(e.key=='/'&&!ty){e.preventDefault();if(!pOpen())setP(1);else{const i=$i('dki');if(i)i.focus()}}});
@@ -11902,7 +11968,7 @@ function start(r){const lg=!!document.querySelector('#onb.nz'),o=veil();if(r=='s
  try{onbPlateOff()}catch(e){}
  home();if(lg)DK.enter(100);
  const me=TR;setTimeout(()=>{if(TR===me)show(0,'',1)},lg?1050:260)}
-function stop(){RO.disconnect();demoOff();cancelAnimationFrame(hr);const t=TR;TR=null;$('#scr').classList.remove('dkin1');/* 不然拿掉 dktour 的瞬間，換頁進場的位移會重播一次 */R.classList.remove('dktour');return t}
+function stop(){RO.disconnect();demoOff();cancelAnimationFrame(hr);const t=TR;TR=null;DK.still();/* 不然拿掉 dktour 的瞬間，換頁進場的位移會重播一次 */R.classList.remove('dktour');return t}
 /* 01.js 的 onbTour、41-role.js 的 sTour 在電腦版會轉到這裡 */
 DK.tour=(r,i)=>{if(!TR||!i)start(r);else show(TR.L.length-2)};
 /* 最後一步「設定你的助理」：內容由原本的程式產生，keep＝只是切換開關、內容變了 */
@@ -11959,6 +12025,96 @@ DK.land=function(done){const o=onbEl(),ok=()=>{try{done&&done()}catch(e){}},lg=!
  const end=()=>{if(g._d)return;g._d=1;bar.style.opacity='';g.remove();if(o.isConnected)o.remove();bar.classList.add('dkpu');setTimeout(()=>bar.classList.remove('dkpu'),1100);
   const i=op?$i('dki'):$i('hq');if(i&&matchMedia('(hover:hover)').matches)try{i.focus({preventScroll:true})}catch(e){}setTimeout(ok,220)};
  fly.onfinish=end;setTimeout(end,dl+D+500)};
+})();
+
+</script><script>/* 82-fly.js */
+/* ===== 收合、打開助理時，輸入列自己移動過去（V1049） =====
+   電腦版「問助理」的輸入列只有一條：助理開著時在右側面板底部，收起來就移到首頁標題下面，再打開時沿同一條路回到面板。
+   首頁的搜尋列不在畫面上（其他頁面、首頁往下捲）時，改成收進右下角的「問助理」按鈕，打開時再從按鈕展開。
+   ・版面一次換到最後的樣子，卡片從原本的位置和大小平順移到新的位置；換到很遠的卡片改成淡出、淡入，不會互相穿過
+   ・移動途中真正的輸入列先藏起來，移動的那條在兩端都和真正的完全重疊，所以看不出交接
+   ・還沒到位又按一次，就從當下的位置折返；打到一半的字會跟著走 */
+(function(){
+const R=document.documentElement,ph=document.querySelector('.phone'),DK=window.DK,$i=i=>document.getElementById(i),px=n=>n.toFixed(2)+'px';
+const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+const EM='cubic-bezier(.45,.05,.15,1)';
+let F=null;
+const box=(e,P)=>{const q=e.getBoundingClientRect();return {x:q.left-P.left,y:q.top-P.top,w:q.width,h:q.height}};
+const hero=()=>$i('scr').querySelector('.dkh .dkhero .hsb');
+/* 面板收起來時停在畫面外，所以不量當下的位置，直接算它打開後的位置 */
+const panel=()=>{const c=$i('dkc'),b=c.querySelector('.dkin');return {x:c.offsetLeft+b.offsetLeft,y:c.offsetTop+b.offsetTop,w:b.offsetWidth,h:b.offsetHeight}};
+/* 對齊到實際的像素，交接時字的位置才不會差半格 */
+const snap=b=>{const d=window.devicePixelRatio||1,r=n=>Math.round(n*d)/d,x=r(b.x),y=r(b.y);return {x,y,w:r(b.x+b.w)-x,h:r(b.y+b.h)-y}};
+const clone=e=>{const c=e.cloneNode(true),a=[e,...e.querySelectorAll('*')];[c,...c.querySelectorAll('*')].forEach((n,i)=>{if(n.tagName=='INPUT'){n.value=a[i].value;n.tabIndex=-1}if(n.tagName=='BUTTON')n.tabIndex=-1;n.removeAttribute('id');n.removeAttribute('data-a')});return c};
+/* 首頁上會跟著移動的區塊：格子裡一張一張算，其他整塊算 */
+const GRID='.dkg,.dkkp,.dkcs',blocks=h=>[...h.children].flatMap(e=>e.matches('.dkhero,.dkout')?[]:e.matches('.dkg,.dkkp')?[...e.children]:e.matches('.hv')&&e.querySelector(':scope>.dkcs')?[...e.children].flatMap(x=>x.matches('.dkcs')?[...x.children]:[x]):[e]);
+
+DK.flyStop=()=>{if(F)F.stop()};
+DK.flying=()=>!!F;
+/* v＝要打開還是收起來；put＝真正切換狀態。回傳動畫長度，0 代表這次不做動畫 */
+DK.fly=function(v,put){
+ const s=$i('scr'),pb=$i('dkf'),pin=document.querySelector('#dkc .dkin'),ob=$i('onb');
+ if(!pin||!pb||!s.animate||calm()||document.hidden||['dkexm','dktour'].some(c=>R.classList.contains(c))||(ob&&!ob.classList.contains('out')))return 0;
+ const P=ph.getBoundingClientRect(),H=ph.clientHeight,W=ph.clientWidth,was=F,i=$i('dki');
+ /* 首頁標題下面放得下輸入列的位置還在畫面上，才飛到那裡；不然就收進右下角的按鈕 */
+ const h=s.querySelector('.dkh'),sm=h&&h.querySelector('.dkhero .dksm'),hm=!!(sm&&h.querySelector('.dkhero .hsw')),sy=hm?(q=>q.y+q.h+16)(box(sm,P)):-1,big=sy>=0&&sy+80<=H,D=big?660:430;
+ /* 起點 */
+ const src=was?was.dst:v?(big?hero():pb):pin,from=was?was.now():snap(v?box(src,P):panel()),bo=was?1-was.bo():0,io=was?was.io():1,ro=was?was.ro():v&&big?1:0,A=was?was.B:clone(src);
+ /* 換版面之前，每一塊在哪裡 */
+ const els=hm?blocks(h):[],r0=els.map(e=>box(e,P)),an=hm&&!big&&s.scrollTop>0?els.findIndex((e,k)=>r0[k].y+r0[k].h>40):-1;
+ if(was)was.stop(1);
+ R.classList.add('dkfly');R.classList.toggle('dkfh',big);
+ if(hm){s.style.transition='none';s.style.overflowAnchor='none';if(v&&DK.tier>=2)s.classList.add('dkfx')}
+ const d0=($i('hq')||{}).value||'';
+ put();
+ /* 換完之後在哪裡；往下捲過的話，讓原本看著的那張卡片留在原地 */
+ let r1=els.map(e=>box(e,P));
+ if(an>=0){const t=s.scrollTop;s.scrollTop=t+(r1[an].y-r0[an].y);r1=els.map(e=>box(e,P))}
+ const dst=v?pin:big?hero():pb,to=snap(v?panel():box(dst,P)),hq=$i('hq');
+ /* 打到一半的字跟著走 */
+ if(v&&d0&&i){i.value=d0;if(hq)hq.value=''}
+ const dr=!v&&big&&i&&hq&&i.value;if(dr){hq.value=dr;i.value=''}
+ const B=clone(dst),g=document.createElement('div'),AN=[];
+ const go=(e,k,o)=>{const a=e.animate(k,Object.assign({duration:D,easing:EM,fill:'both'},o));AN.push(a);return a};
+ const sd=document.createElement('i'),rg=document.createElement('u');sd.className='dksw';rg.className='dkrg hsw';g.className='dkgh dkgf';g.setAttribute('aria-hidden','true');
+ A.classList.add('cp');B.classList.add('cp');if(src===pb)A.classList.add('dkfc');if(dst===pb)B.classList.add('dkfc');
+ g.append(sd,rg,A,B);ph.append(g);
+ if(src===pb||dst===pb)pb.style.transition='none';
+ /* 移動：收起來時左右先走、上下後到；打開時對調，走的是同一道弧線 */
+ const e1='cubic-bezier(.42,.06,.16,1)',e2='cubic-bezier(.58,0,.16,1)',L='linear';
+ go(g,[{width:px(from.w),height:px(from.h)},{width:px(to.w),height:px(to.h)}]);
+ go(g,[{translate:px(from.x)+' 0'},{translate:px(to.x)+' 0'}],{easing:big?(v?e2:e1):EM});
+ const fly=go(g,[{transform:`translateY(${px(from.y)})`},{transform:`translateY(${px(to.y)})`}],{easing:big?(v?e1:e2):EM});
+ /* 底板直接交疊，字和圖示錯開：舊的先淡掉、新的再出來，不會疊成一團 */
+ const inn=e=>[...e.children].filter(x=>!x.matches('.hsend,.dksd'));
+ go(B,[{opacity:bo,offset:0},{opacity:bo,offset:.08},{opacity:1,offset:.34},{opacity:1,offset:1}],{easing:L});
+ inn(A).forEach(e=>go(e,[{opacity:io,offset:0},{opacity:0,offset:.2},{opacity:0,offset:1}],{easing:L}));
+ inn(B).forEach(e=>go(e,[{opacity:0,offset:0},{opacity:0,offset:.24},{opacity:1,offset:.52},{opacity:1,offset:1}],{easing:L}));
+ go(A,[{opacity:1,offset:0},{opacity:1,offset:.5},{opacity:0,offset:.72},{opacity:0,offset:1}],{easing:L});
+ /* 首頁那條外面的玻璃框：離開時先淡掉，快到的時候再出現 */
+ go(rg,big&&!v?[{opacity:ro,offset:0},{opacity:ro,offset:.7},{opacity:1,offset:1}]:[{opacity:ro,offset:0},{opacity:0,offset:.24},{opacity:0,offset:1}],{easing:L});
+ go(sd,big?[{opacity:0,offset:0},{opacity:1,offset:.3},{opacity:1,offset:.55},{opacity:0,offset:1}]:[{opacity:0},{opacity:0}],{easing:L});
+ /* 卡片 */
+ const fr=[],fm=[];let ov=null;
+ if(hm){
+  h.querySelectorAll(':scope>.dkg,:scope>.dkkp,:scope>.hv>.dkcs').forEach(e=>{const t=getComputedStyle(e).gridTemplateRows;if(t&&t!='none'){e.style.gridTemplateRows=t;fr.push(e)}});
+  const hb=box(h,P),vis=b=>b.w>0&&b.y<H&&b.y+b.h>0;let n=0;
+  els.forEach((e,k)=>{const a=r0[k],b=r1[k],x=a.x-b.x,y=a.y-b.y,v0=vis(a),v1=vis(b);if(!v0&&!v1)return;
+   if(Math.abs(y)<=150&&Math.abs(x)<=W*.3){const same=Math.abs(a.w-b.w)<.6&&Math.abs(a.h-b.h)<.6,gi=e.parentNode.matches(GRID);if(same&&Math.abs(x)<.5&&Math.abs(y)<.5)return;
+    if(!same)e.classList.add(gi?'dkfm':'dkfw');fm.push(e);
+    const z=(r,X,Y)=>Object.assign({translate:`${px(X)} ${px(Y)}`},same?{}:{width:px(r.w)},same||!gi?{}:{height:px(r.h)});go(e,[z(a,x,y),z(b,0,0)],{fill:'none'});return}
+   /* 換到很遠的：舊的位置淡出，新的位置淡入 */
+   if(v0){if(!ov){ov=document.createElement('div');ov.className='dkout';ov.setAttribute('aria-hidden','true');h.append(ov)}const c=clone(e);c.style.cssText+=`;position:absolute;margin:0;left:${px(a.x-hb.x)};top:${px(a.y-hb.y)};width:${px(a.w)};height:${px(a.h)}`;const w=document.createElement('div');w.className=e.parentNode===h?'':e.parentNode.className;w.style.setProperty('display','contents','important');w.append(c);ov.append(w);go(c,[{opacity:1},{opacity:0}],{duration:190,easing:'ease-out'})}
+   if(v1)go(e,[{opacity:0,translate:v?'0 22px':'30px 0'},{opacity:1,translate:'0 0'}],{duration:440,delay:170+70*n++,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'})})}
+ const me=F={dst,B,inp:B.querySelector('input'),now:()=>box(g,ph.getBoundingClientRect()),bo:()=>+getComputedStyle(B).opacity,io:()=>+getComputedStyle(B.querySelector('input,span')||B).opacity,ro:()=>+getComputedStyle(rg).opacity,
+  /* re＝中途折返，後面還有一段要接手 */
+  stop(re){if(F!==me)return;F=null;clearTimeout(tm);AN.forEach(a=>{a.onfinish=null;a.cancel()});g.remove();if(ov)ov.remove();fr.forEach(e=>e.style.gridTemplateRows='');fm.forEach(e=>e.classList.remove('dkfm','dkfw'));
+   s.style.transition='none';s.classList.remove('dkfx');if(!re)R.classList.remove('dkfly','dkfh');void s.offsetWidth;s.style.transition=s.style.overflowAnchor='';if(re)return;void pb.offsetWidth;pb.style.transition='';
+   if(dr&&hq.isConnected&&matchMedia('(hover:hover)').matches)try{hq.focus({preventScroll:true})}catch(e){}}};
+ const tm=setTimeout(()=>me.stop(),D+700);
+ fly.onfinish=()=>me.stop();
+ return D};
+document.addEventListener('input',e=>{if(F&&F.inp&&e.target&&e.target.id=='dki')F.inp.value=e.target.value},true);
 })();
 
 </script><script>setTimeout(function(){var c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||""))return;["5d8f4a742c.webp", "a7c222828d.webp", "acb48a5e95.webp", "a36bc5f5ae.webp", "b68bc5b277.jpg", "87e0f5753f.webp", "2652843c14.webp", "a927ff6e71.webp", "814f7624bc.webp"].forEach(function(n){var i=new Image();i.decoding="async";i.fetchPriority="low";i.src="assets/"+n})},4000)</script></body></html>
