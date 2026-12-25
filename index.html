@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1049",t:"2026/12/25 03:29"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
+<html lang="zh-Hant" translate="no" data-theme="light"><head><script>window.OCUE_VER={v:"V1050",t:"2026/12/25 18:55"}</script><meta name="google" content="notranslate"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* 手機上看電腦畫面：index.html?pc=1440x900。用瀏覽器原生的縮放（頁面寬度設成電腦寬度），圖層以縮小後的大小畫，記憶體才夠；不要用 iframe 加 transform，iPhone 會當掉 */
 (function(){var m=/[?&]pc=(\d{3,4})x(\d{3,4})/.exec(location.search);if(!m)return;var W=+m[1],H=+m[2],d=document.documentElement,mt=document.querySelector('meta[name=viewport]');window.OCPC={w:W,h:H};d.classList.add('pcv');
@@ -4895,7 +4895,7 @@ st.textContent=`.chat.hwc>.chips.hw{order:99;position:relative;z-index:2;display
 .bkI:has(>.chat.hwc){padding-bottom:0!important}`;
 document.head.appendChild(st);
 /* 提示詞：每一題都已確認助理有對應答案，且不重複 */
-const CUR=['這週作業？','今天有什麼課？','我曠課幾次？','我要請假','明天的課表','最近有停課嗎？','有什麼活動？','有哪些校園公告？','畢業還差幾學分？','成績怎麼查？','學費還要繳多少？','幫我點名','圖書館在哪？','我有哪些假單？','請假怎麼申請？','系主任是誰？','系學會有什麼通知？','有哪些工讀機會？','有獎學金的活動','有哪些社團可以加入？','校園投票有哪些？','綠色通勤怎麼紀錄？','綠色點數怎麼用？','學生證怎麼用？','我的學習履歷','徽章怎麼取得？','課程評價怎麼看？','校園地圖','有哪些二手書？'];
+const CUR=['這週作業？','今天有什麼課？','我曠課幾次？','我要請假','明天的課表','最近有停課嗎？','有什麼活動？','有哪些校園公告？','畢業還差幾學分？','我什麼時候畢業？','成績怎麼查？','學費還要繳多少？','幫我點名','圖書館在哪？','我有哪些假單？','請假怎麼申請？','系主任是誰？','系學會有什麼通知？','有哪些工讀機會？','有獎學金的活動','有哪些社團可以加入？','校園投票有哪些？','綠色通勤怎麼紀錄？','綠色點數怎麼用？','學生證怎麼用？','我的學習履歷','徽章怎麼取得？','課程評價怎麼看？','校園地圖','有哪些二手書？'];
 const CAN={'我的出缺席狀況':'我曠課幾次？','我的曠課幾堂？':'我曠課幾次？','有哪些校園活動？':'有什麼活動？','我的待辦事項有哪些？':'這週作業？','今天有哪些待辦？':'這週作業？','明天會停課嗎？':'最近有停課嗎？','社團招生':'有哪些社團可以加入？','學費什麼時候要繳？':'學費還要繳多少？','我的成績':'成績怎麼查？','修業進度':'畢業還差幾學分？','剩下什麼課沒修完？':'畢業還差幾學分？'};
 /* V1008 老師、行政登入時，提示詞只用他們自己的（S.hc），不混進學生的 */
 const staff=()=>{try{return !!(S&&S.role&&S.role!='s')}catch(e){return false}};
@@ -11188,6 +11188,7 @@ try{window.ENX_ADD({"應外四孝":"AFL 4B","整理專題訪談逐字稿":"Tidy 
 /* V1040 英文介面打字問常見問題：展示版沒有接 AI，先把英文問法對到內建的問題（只在英文、學生身分） */
 (function(){
 const L=[[/\b(class|classes|course|courses|schedule|timetable)\b.*\btoday\b|\btoday'?s? (class|classes|schedule|timetable)/i,'今天有什麼課？'],[/\b(class|classes|schedule|timetable)\b.*\btomorrow\b|\btomorrow'?s? (class|classes|schedule|timetable)/i,'明天的課表'],
+[/\bgraduat(e|ing|ion)\b/i,'我什麼時候畢業？'],
 [/\b(cancel|cancelled|canceled|cancellation)/i,'最近有停課嗎？'],[/\b(homework|assignment|assignments|due)\b/i,'這週作業？'],[/\b(exam|exams|quiz|quizzes|midterm|final|finals|test|tests)\b/i,'最近有什麼考試？'],
 [/\b(absent|absence|absences|attendance|missed|miss)\b/i,'我曠課幾次？'],[/\b(event|events|activit(y|ies))\b/i,'有什麼活動？'],[/\b(notice|notices|announcement|announcements)\b/i,'有哪些校園公告？'],[/\b(tuition|fee|fees)\b/i,'學費還要繳多少？']];
 const en=()=>{try{return document.documentElement.lang=='en'||/^en/.test(S.lang||'')}catch(_){return false}};
@@ -11202,6 +11203,8 @@ const R=[[/^這週共有 (\d+) 項課業作業，另外還有 (\d+) 項待辦(?:
 [/^接下來的考試，最近的是 (\d+\/\d+)（(.)）「(.+?)」(.+?)。期末考週是 (.+?)：$/,(_,d,w,c,k,f)=>`Your next exam is the ${C[c]||c} ${K[k]||'exam'} on ${D[w]} ${d}. Finals week is ${f}:`],
 [/^(.+?) 新作業$/,(_,c)=>C[c]?'New assignment: '+C[c]:null]];
 window.TRQ=function(s){const t=s.trim();for(const [re,f] of R){const m=t.match(re);if(m){const r=f.apply(null,m);if(r&&!/[\u4e00-\u9fff]/.test(r))return s.replace(t,()=>r)}}return null}})();
+
+try{window.ENX_ADD&&ENX_ADD({'我什麼時候畢業？':'When do I graduate?','順利的話，這學期結束就能畢業。':"If all goes well, you'll graduate at the end of this semester.",'畢業典禮是 6/12（六），還有 11 天。':'The graduation ceremony is Sat 6/12, 11 days from now.','這學期 5 科都要及格，學分才剛好夠。':'You need to pass all 5 courses this semester to have exactly enough credits.','已經拿到的學分':'Credits earned','這學期正在修（5 科）':'In progress (5 courses)','全部及格後':'If you pass them all','必修未修清單上還有 5 項，請跟註冊課務組確認這學期的課能不能抵掉。':'5 items are still on your unmet required list. Check with the Registrar whether this semester\'s courses cover them.','系上可能還有英檢、證照等畢業門檻，請跟系辦確認。':'Your department may also require an English test or certificates. Please check with the office.','學期成績全部送出後才會確定，最晚 6/29。':'It is final only after all grades are in, by 6/29 at the latest.','打給註冊課務組（04-2701-6855 轉 1202）':'Call the Registrar (04-2701-6855 ext. 1202)','看還沒修完的必修':'See unmet required courses'})}catch(e){}
 
 </script><script>/* 73-qa.js */
 /* ---------- V1041 常見問題題庫：不接 AI 也答得出來 ----------
@@ -11258,6 +11261,10 @@ const LV={病假:['缺課日起 3 日內要完成線上請假。','超過一日�
 const lvk=q=>/喪|過世|往生|告別式|出殯|頭七/.test(q)?'喪假':/經痛|生理|月經/.test(q)?'生理假':/心理假|身心/.test(q)?'心理假':/婚/.test(q)?'婚假':/公假|公差|校隊|代表學校/.test(q)?'公假':/育嬰/.test(q)?'育嬰假':/病|感冒|發燒|看醫生|就醫/.test(q)?'病假':/事假/.test(q)?'事假':'';
 const wNew=k=>b('lvnew',k+';;;','建立'+k+'草稿');
 const T_=n=>`${tOf(n)}老師`;
+/* 問畢業時間的各種說法；問典禮、證書、門檻、提早畢業的走各自的題目 */
+const GW='(?:(?:什麼|甚麼|啥)時[候後]?|何時|幾時|哪一?天|多久|幾號|幾月|幾天)',GQ=new RegExp(`${GW}.{0,6}畢業|畢業.{0,5}${GW}|(?:能|可以|會|得).{0,3}畢業[嗎吧]|能不能.{0,4}畢業|可不可以.{0,4}畢業|畢得了業|畢不畢得了|(?:順利|準時|如期|今年|這學期)畢業|(?:會不會|會|要)延畢[嗎吧]?$`),GX=/典禮|證書|專題|門檻|學位服|舞會|照|申請|手續|提早|提前|縮短|學分|審查/;
+const GR={d:()=>calAll().find(e=>/^畢業典禮/.test(e.t)&&e.d>=base()).d,sc:()=>calAll().find(e=>/^學期成績/.test(e.t)&&e.d>=base()).d,left:()=>Math.round((GR.d()-base())/864e5),day:()=>' '+FD(GR.d())};
+const gStaff=()=>R(`今年的畢業典禮是 ${FD(GR.d())}，還有 ${GR.left()} 天。`,b('go','cal','查看完整行事曆',1));
 const ST=[
 ['S05','緊急通報與校安電話','緊急*6 救命*9 受傷*7 流血*8 昏倒*8 昏過去*8 地震*7 火災*8 失火*8 跟蹤我*9 有人跟蹤*9 打架*7 報警*7 救護車*8 校安*8 教官*5 校安電話*9 校安中心*9',()=>R('有立即的危險請先打 119 或 110。<br>校安中心 24 小時都有人接：04-2707-0785。也可以用「緊急通報」，你的位置會一起送出。',tel('119','撥打 119（救護、火警）'),tel('110','撥打 110（報警）'),SAFE,b('go','emgc','緊急通報',1)),{x:/保險|理賠|助學金|健保|身心|獎學金|演練|時數/,hot:1}],
 ['S51','性騷擾、霸凌','性騷擾*12 騷擾*11 性平*11 被摸*11 偷拍*11 霸凌*11 被排擠*11 排擠*9 被欺負*11 欺負我*10 言語暴力*11 恐嚇*10 讓我不舒服*10 奇怪的話*8',()=>R('謝謝你告訴我，這不是你的錯。<br><br>有立即的危險請打 110，或校安中心 04-2707-0785（24 小時）。想申訴、或還不確定要不要申訴，都可以先找'+who('care')+'，他們會陪你一起想下一步，要不要提出由你決定。<br><br>有訊息或照片的話先留著，不要刪。',SAFE,tel('113','113 保護專線（24 小時）',1),call('care')),{hot:1}],
@@ -11286,6 +11293,14 @@ const ST=[
 ['S56','成績複查','複查*9 分數算錯*10 成績有問題*10 成績算錯*10 對成績*7 成績異議*10 分數怪*8 分數不對*10',()=>R('先跟任課老師確認分數怎麼算的，大多數問題這樣就能解決。真的有誤，由老師依「學生成績處理與更正辦法」申請更正。<br><br>申請期限還沒有資料，請問'+who('reg')+'，越早處理越好。',b('go','grs','看我的成績'),call('reg'))],
 ['S29','重修、補修、暑修','重修*9 補修*9 暑修*9 夏修*9 再修一次*9 被當怎麼*10 被當了*9 當掉了*9 被當可以*10 重考*6',()=>R('被當的必修要重修，選修可以改修別門補學分。<br><br>'+nope('暑修開課和重補修的申請時間，','reg'),b('ask','我還有哪些必修沒修','看我還缺哪些課'),call('reg'))],
 ['S18','成績與被當','成績出來*9 我的成績*8 被當*7 當掉*7 有沒有過*7 及格*6 不及格*7 gpa*8 平均幾分*9 平均多少*9 學期平均*9 排名*7 分數*5 成績*5',()=>{const G=GALL(),l=G[1],f=G.slice(1).reduce((a,s)=>a.concat(s.cr.filter(c=>+c[3]<60).map(c=>c[0])),[]);return R(`這學期（115-2）還在進行，成績要等期末後公布，老師最晚 6/29（二）送出。<br><br>上學期（115-1）你修了 ${l.cr.length} 科，平均 ${gAvg(l)} 分。${f.length?'還沒通過的有：'+f.map(esc).join('、')+'。':'到上學期為止沒有不及格的科目。'}`,b('go','grs','看完整成績'),'<div class="note" style="text-align:left">成績只有你看得到，不會傳給 AI</div>')},{x:/老師什麼時候送|複查|怎麼查|截止日/}],
+/* 什麼時候畢業（V1050）：典禮日期取自行事曆、學分取自修業進度；能不能畢業由註冊課務組審查，這裡不替學校下結論 */
+['S72','什麼時候畢業','',q=>{
+  if(people(q).length||/他|她|學長|學姐|學弟|學妹|同學|朋友|室友|老師/.test(q))return R('別人的修業進度只有本人看得到。今年的畢業典禮是'+GR.day()+'。');
+  const n=RSN(),k=GCUR.cr.length,need=128,gap=need-n.cr-n.cur,row=(t,v,z)=>`<div class="row" style="padding:9px 0${z?'':';border-bottom:1px solid var(--line)'}"><span class="sp">${t}</span><b>${v}</b></div>`;
+  return R((gap>0?`這學期還沒辦法畢業。這學期的課全部及格後，還差 ${gap} 學分，最快要到下學期。`:`順利的話，這學期結束就能畢業。<br>畢業典禮是 ${FD(GR.d())}，還有 ${GR.left()} 天。`)+(gap==0?`<br><br>這學期 ${k} 科都要及格，學分才剛好夠。`:''),
+   card(row('已經拿到的學分',n.cr)+row(`這學期正在修（${k} 科）`,n.cur)+row('全部及格後',`${n.cr+n.cur} / ${need}`,1)),
+   `<div class="note" style="text-align:left"><div>必修未修清單上還有 ${GUNP.length} 項，請跟註冊課務組確認這學期的課能不能抵掉。</div><div>系上可能還有英檢、證照等畢業門檻，請跟系辦確認。</div><div>學期成績全部送出後才會確定，最晚 ${MD(GR.sc())}。</div></div>`,
+   b('go','prg','查看完整修業進度'),b('ask','我還有哪些必修沒修','看還沒修完的必修',1),call('reg'))},{m:GQ,x:GX}],
 ['S19','修業進度與畢審','畢審*9 畢業審查*10 畢業門檻*10 幾學分畢業*10 能不能畢業*10 可以畢業*8 還差幾學分*10 必修沒修*9 學分夠*9 還要修哪些*9 要修什麼*8 下學期修*8 下學期要修*10 排課*7 選課建議*9 推薦課程*7',()=>{const r=D('我還有哪些必修沒修');r[0]+='<br><br>系上可能還有英檢、證照等畢業門檻，請跟系辦確認。';return r},{x:/老師/}],
 ['S62','修業年限與延修','延畢*9 延修*9 大五*8 提早畢業*9 縮短修業*10 延長修業*10 畢不了*9',()=>R('延修生選課要在開學第四週前完成。<br><br>'+nope('最長可以延修幾年、延修怎麼收費，','reg'),b('ask','我還有哪些必修沒修','看我還差多少'),call('reg'))],
 ['S16','今天、明天的課與教室','有什麼課*7 有課嗎*7 有課*5 幾堂課*7 下一堂*8 哪間教室*8 在哪上課*8 在哪間*8 早八*7 要上課*7 沒課*8 空堂*8 空檔*7 課表*6 幾點上課*8 幾點有課*8',(q,c)=>{
@@ -11415,9 +11430,10 @@ const AD_=[
 ['A04b','收回公告','撤回公告*11 收回公告*11 刪除公告*11',()=>R('發出去的公告可以在公告列表裡處理，已經收到推播的人還是會看到通知。',b('ago','aan','看已發布的公告'))],
 ];
 /* ---------- 6. 比對 ---------- */
-const comp=L=>L.map(x=>({id:x[0],n:x[1],k:x[2].split(' ').map(s=>{const [w,p]=s.split('*');return [w,+p||w.length]}),f:x[3],o:x[4]||{}}));
+const comp=L=>L.map(x=>({id:x[0],n:x[1],k:x[2].split(' ').filter(Boolean).map(s=>{const [w,p]=s.split('*');return [w,+p||w.length]}),f:x[3],o:x[4]||{}}));
+TT_.push(['T50','畢業典禮日期','畢業典禮*9',gStaff,{m:GQ,x:/證書|專題|門檻|學分|審查/}]);AD_.push(['A50','畢業典禮日期','畢業典禮*9',gStaff,{m:GQ,x:/證書|專題|門檻|學分|審查|名單/}]);
 const DB={s:comp(ST),t:comp(TT_),a:comp(AD_)};
-function rank(q,role){const t=key(q);return DB[role].map(i=>{if(i.o.x&&i.o.x.test(t))return null;let m=0,s=0,l=0;i.k.forEach(([w,p])=>{if(t.includes(w)){if(p>m||(p==m&&w.length>l)){m=p;l=w.length}s+=p*.15}});return m?{i,s:m+s+(i.o.hot?3:0)+l*.1}:null}).filter(Boolean).sort((a,z)=>z.s-a.s)}
+function rank(q,role){const t=key(q);return DB[role].map(i=>{if(i.o.x&&i.o.x.test(t))return null;let m=0,s=0,l=0;if(i.o.m&&i.o.m.test(t)){m=12;s=1.8}i.k.forEach(([w,p])=>{if(t.includes(w)){if(p>m||(p==m&&w.length>l)){m=p;l=w.length}s+=p*.15}});return m?{i,s:m+s+(i.o.hot?3:0)+l*.1}:null}).filter(Boolean).sort((a,z)=>z.s-a.s)}
 /* 這些是「請助理做事」，照原本的流程（動作卡、假單草稿、提醒、傳訊息） */
 const DO=/(跟|和|向|給|告訴|問|通知|回覆)(?!我).{1,14}(說|講|問|一下|[:：「])|(幫我|替我|請)(問|傳|寄|回|提醒|約|跟|告訴)|傳.{0,4}(訊息|提醒|公告)|提醒我|叫我起|通知我|^(我要|我想|想|幫我|要|請).{0,10}請.{0,5}假$|請(今天|明天|後天|昨天|前天|下?週.|\d).{0,8}假|(分鐘|小時)後|改成.{1,4}語氣|(出|新增|指派).{0,4}作業|發布|每日通知|提示詞|好友|^(昨天|今天|明天|後天)?.{0,6}(請病假|請事假)$/;
 const LONE={假:['我要請假','我的假單進度','接下來哪天放假'],教室:['今天有什麼課？','校園地圖'],證明:['在學證明怎麼申請','請假要附什麼'],退:['加退選什麼時候','退費什麼時候會入帳','休學學費會退嗎'],補:['補考怎麼辦','我可以補請假嗎','什麼時候補課'],課:['今天有什麼課？','最近有停課嗎？','加退選什麼時候'],費用:['學費還要繳多少？','宿舍怎麼申請'],死當:['我還可以缺幾次課','我的成績出來了嗎'],費:['學費還要繳多少？','停車證怎麼申請']};
